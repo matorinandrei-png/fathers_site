@@ -39,6 +39,7 @@ export const statementExcerptsFr = [
 ];
 
 export const earlierThoughtsFr = [
+  'Il semble que le monde civilisé devienne fou en ce moment, et celui qui ne partage pas l’avis des puissants sera lui-même considéré et déclaré fou. Vive moi ! Je ne peux pas résister à mon propre cerveau.',
   'Parfois je commence un tableau sur le calme, et il en ressort quelque chose sur la douleur.',
   'Un coup de pinceau raté n’abîme pas toujours un tableau. C’est parfois un indice pour la suite du travail.',
   'Toutes les idées ne doivent pas venir dans la difficulté et l’effort. Il arrive que quelque chose de léger et de simple devienne une réussite créative. La légèreté dans la création n’est pas un signal dangereux.',
@@ -88,6 +89,7 @@ export const statementExcerptsEs = [
 ];
 
 export const earlierThoughtsEs = [
+  'Parece que el mundo civilizado se está volviendo loco ahora mismo, y quien no comparte la opinión de los que están arriba será él mismo considerado y declarado loco. ¡Viva yo! No puedo resistirme a mi propio cerebro.',
   'A veces empiezo un cuadro sobre la calma y termina siendo sobre el dolor.',
   'Una pincelada fallida no siempre estropea un cuadro. A veces es una pista de cómo seguir trabajando.',
   'No todas las ideas tienen que llegar con dificultad y esfuerzo. A veces algo ligero y sencillo puede convertirse en un éxito creativo. La ligereza en la creación no es una señal peligrosa.',

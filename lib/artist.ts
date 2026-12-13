@@ -84,6 +84,7 @@ const statementExcerptsEn = [
 ];
 
 const earlierThoughtsRu = [
+  'Похоже, что цивилизованный мир сейчас безумствует, а кто не разделяет мнения верховных, того самого сочтут и объявят безумным. Виват мне. Я не могу противостоять своему мозгу.',
   'Иногда я начинаю писать картину о спокойствии, а получается о боли.',
   'Неудачный мазок не всегда портит картину. Иногда это подсказка, как идти в работе дальше.',
   'Не все идеи должны приходить тяжело и вымученно. Бывает, что что-то легкое и простое может превратиться в творческий успех. Легкость в творчестве — это не опасный сигнал.',
@@ -93,6 +94,7 @@ const earlierThoughtsRu = [
 ];
 
 const earlierThoughtsEn = [
+  'It seems the civilized world is going mad right now, and anyone who does not share the opinion of those on top will himself be judged and declared mad. Hooray for me. I cannot resist my own brain.',
   'Sometimes I start a painting about calm, and it turns out to be about pain.',
   'A failed brushstroke does not always ruin a painting. Sometimes it is a hint about where to go next.',
   'Not every idea has to arrive with difficulty and strain. Sometimes something light and simple can turn into a creative success. Ease in creativity is not a warning sign.',
