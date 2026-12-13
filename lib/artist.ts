@@ -1,13 +1,12 @@
-export const artistEmail = 'matorinandrei@gmail.com';
+export const artistEmail = 'matorin.andrei@gmail.com';
 
 // Текст автора: исправлены орфография, пунктуация и отдельные обороты.
-export const artistStatement = [
+const artistStatementRu = [
   {
     title: 'Как я работаю',
     paragraphs: [
       'Пишу абстрактные картины. Работаю в смешанной технике: использую жидкий акрил, текстурные пасты и поталь.',
       'Для чего и почему я это делаю? Зачастую не могу ответить конкретно. На дворе осень: всё медленно либо отмирает, либо засыпает. Возникает мощная потребность выразить это на холсте. Эти эмоции, формы внутреннего состояния мне легче передать красками.',
-      'Весной всё оживает. Другие переживания, другая энергия. И так круглый год, по кругу. И каждый раз всё по-другому.',
     ],
   },
   {
@@ -33,12 +32,73 @@ export const artistStatement = [
   },
 ];
 
+// English is a translation of the edited author's text above; no new statements were added.
+const artistStatementEn = [
+  {
+    title: 'How I work',
+    paragraphs: [
+      'I paint abstract pictures. I work in mixed media: liquid acrylic, texture pastes and gold leaf.',
+      'Why do I do this? Often I cannot answer precisely. It is autumn: everything is slowly either dying back or falling asleep. A strong need arises to express this on canvas. These emotions, these forms of an inner state, are easier for me to convey in paint.',
+    ],
+  },
+  {
+    title: 'What I think about',
+    paragraphs: [
+      'For me the creative process is an intellectual experiment close to philosophy. I paint mainly to understand what I myself am thinking about.',
+      'I do not make paintings so that they will remain in the future. No. I paint because I am, and I am here. The meaning is not in preservation. The meaning is in creation.',
+    ],
+  },
+  {
+    title: 'In complete silence',
+    paragraphs: [
+      'If you like, for me creativity is not entertainment. It is my view of the world, which may feel unusual to many. I convey emotions in paint in complete silence. And in silence there is no lie.',
+      'Value life and spend your time as your heart tells you. You can think together with me, or you can walk on. All change is strictly under your control.',
+    ],
+  },
+  {
+    title: 'What is happening now',
+    paragraphs: [
+      'There is no need to prove anything in my works. Yesterday has already passed, it is gone. Tomorrow has not come yet, and it is not here either. What matters is what is happening now.',
+      'I will not be able to repeat the works I have painted. A copy can be made, but a repetition is impossible: such conditions will never exist again. There will be others, and that is wonderful.',
+    ],
+  },
+];
+
 // Выжимка составлена из отредактированного авторского текста, без новых тезисов.
-export const statementExcerpts = [
+const statementExcerptsRu = [
   'Я пишу свои картины в основном для того, чтобы понять, о чем я сам думаю.',
-  'Весной всё оживает. Другие переживания, другая энергия. И так круглый год, по кругу. И каждый раз всё по-другому.',
   'Я пишу потому, что я есть и я здесь. Смысл не в сохранности. Смысл в создании.',
   'Красками я передаю эмоции в полной тишине. А в тишине нет лжи.',
   'Важно, что происходит сейчас.',
   'Копию можно сделать, но повторить невозможно: таких предпосылок больше не будет никогда. Будут другие, и это прекрасно.',
 ];
+
+const statementExcerptsEn = [
+  'I paint mainly to understand what I myself am thinking about.',
+  'I paint because I am, and I am here. The meaning is not in preservation. The meaning is in creation.',
+  'I convey emotions in paint in complete silence. And in silence there is no lie.',
+  'What matters is what is happening now.',
+  'A copy can be made, but a repetition is impossible: such conditions will never exist again. There will be others, and that is wonderful.',
+];
+
+const earlierThoughtsRu = [
+  'Иногда я начинаю писать картину о спокойствии, а получается о боли.',
+  'Неудачный мазок не всегда портит картину. Иногда это подсказка, как идти в работе дальше.',
+  'Не все идеи должны приходить тяжело и вымученно. Бывает, что что-то легкое и простое может превратиться в творческий успех. Легкость в творчестве — это не опасный сигнал.',
+  'Пустота — это часть искусства, это возможность для зрителей думать, что там и для чего.',
+  'Черных полос нет, мы ходим по белому в грязной обуви самых разных оттенков.',
+  'Мои картины как музыка: или мимо, или в душу.',
+];
+
+const earlierThoughtsEn = [
+  'Sometimes I start a painting about calm, and it turns out to be about pain.',
+  'A failed brushstroke does not always ruin a painting. Sometimes it is a hint about where to go next.',
+  'Not every idea has to arrive with difficulty and strain. Sometimes something light and simple can turn into a creative success. Ease in creativity is not a warning sign.',
+  'Emptiness is part of art: it gives viewers room to think about what is there and why.',
+  'There are no black stripes; we walk on white in dirty shoes of all shades.',
+  'My paintings are like music: they either pass you by or reach your soul.',
+];
+
+export const artistStatements = { ru: artistStatementRu, en: artistStatementEn };
+export const statementExcerpts = { ru: statementExcerptsRu, en: statementExcerptsEn };
+export const earlierThoughts = { ru: earlierThoughtsRu, en: earlierThoughtsEn };

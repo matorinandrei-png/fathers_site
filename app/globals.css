@@ -15,3 +15,16 @@
 .inquiry input:not([type=checkbox]),.inquiry textarea{transition:border-color .15s,box-shadow .15s}
 .inquiry input:not([type=checkbox]):focus,.inquiry textarea:focus{outline:none;border-bottom-color:var(--ink);box-shadow:0 1px 0 var(--ink)}
 @media(max-width:760px){.author-statement{grid-template-columns:1fr;gap:36px;margin-block:65px}.statement-lead{max-width:100%;font-size:34px}.statement-body h3{font-size:30px}.statement-body section p{font-size:17px;line-height:1.75}.statement-body section+section{margin-top:36px}.earlier-thoughts{margin-top:60px}}
+
+.form-fallback{display:inline-block;margin-top:10px;font-size:14px;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+
+/* Language switch: RU / EN, English pages live under /en. */
+.header-end{display:flex;align-items:center;gap:32px;margin-left:auto}
+.lang-switch{display:inline-flex;align-items:baseline;gap:7px;font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.08em;line-height:1;white-space:nowrap}
+.lang-switch a{color:var(--muted);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;transition:color .2s}
+.lang-switch a:hover{color:var(--ink)}
+.lang-switch .lang-current{color:var(--ink);font-weight:700;letter-spacing:.08em}
+.lang-switch .lang-sep{color:var(--line)}
+.not-found-links{display:flex;flex-wrap:wrap;gap:16px 40px;margin-top:32px}
+@media(max-width:760px){.header .header-end{display:contents}.header .menu-toggle{display:block;order:2;margin-left:auto}.header .lang-switch{order:3;margin-left:18px}.header .nav{order:4}}
+

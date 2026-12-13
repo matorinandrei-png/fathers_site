@@ -7,5 +7,7 @@ const config: NextConfig = {
   basePath: process.env.NEXT_PUBLIC_BASE_PATH || '',
   poweredByHeader: false,
   images: { unoptimized: true },
+  // The site has two root layouts (app/(ru) and app/(en)); this file renders 404.html.
+  experimental: { globalNotFound: true },
 };
 export default config;

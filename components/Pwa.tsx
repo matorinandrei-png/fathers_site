@@ -1,8 +1,10 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { assetPath, basePath } from '../lib/paths';
+import { ui, type Locale } from '../lib/i18n';
 type InstallEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> };
-export default function Pwa() {
+export default function Pwa({ locale }: { locale: Locale }) {
+  const t = ui(locale).pwa;
   const [install, setInstall] = useState<InstallEvent | null>(null);
   const [waiting, setWaiting] = useState<ServiceWorkerRegistration | null>(null);
   const reloading = useRef(false);
@@ -27,8 +29,8 @@ export default function Pwa() {
     return () => { mounted = false; window.removeEventListener('beforeinstallprompt', onInstall); window.removeEventListener('appinstalled', installed); navigator.serviceWorker.removeEventListener('controllerchange', controllerChanged); };
   }, []);
   if (!install && !waiting) return null;
-  return <aside className="pwa-actions" aria-label="Приложение сайта">
-    {install && <button onClick={async () => { await install.prompt(); await install.userChoice; setInstall(null); }}>Установить сайт</button>}
-    {waiting && <button onClick={() => { reloading.current = true; waiting.waiting?.postMessage({ type: 'SKIP_WAITING' }); }}>Доступна новая версия. Обновить</button>}
+  return <aside className="pwa-actions" aria-label={t.region}>
+    {install && <button onClick={async () => { await install.prompt(); await install.userChoice; setInstall(null); }}>{t.install}</button>}
+    {waiting && <button onClick={() => { reloading.current = true; waiting.waiting?.postMessage({ type: 'SKIP_WAITING' }); }}>{t.update}</button>}
   </aside>;
 }
