@@ -91,6 +91,7 @@ const earlierThoughtsRu = [
   'Пустота — это часть искусства, это возможность для зрителей думать, что там и для чего.',
   'Черных полос нет, мы ходим по белому в грязной обуви самых разных оттенков.',
   'Мои картины как музыка: или мимо, или в душу.',
+  'Можно написать на холсте что-то теплое, мягкое и родное, а можно нанести на него какой-то яркий, контрастный и мощный импульс. И там и там есть идея и смысл. Начать поиски, если Вас заинтересовало, можно с названия моих работ. Пишите, все объясню.',
 ];
 
 const earlierThoughtsEn = [
@@ -101,6 +102,7 @@ const earlierThoughtsEn = [
   'Emptiness is part of art: it gives viewers room to think about what is there and why.',
   'There are no black stripes; we walk on white in dirty shoes of all shades.',
   'My paintings are like music: they either pass you by or reach your soul.',
+  'You can paint something warm, soft and dear to the heart on a canvas, or you can apply some bright, contrasting and powerful impulse to it. Both have an idea and a meaning. If this interests you, you can start your search with the titles of my works. Write to me, I will explain everything.',
 ];
 
 export const artistStatements = { ru: artistStatementRu, en: artistStatementEn, fr: artistStatementFr, es: artistStatementEs };

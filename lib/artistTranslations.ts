@@ -46,6 +46,7 @@ export const earlierThoughtsFr = [
   'Le vide fait partie de l’art : il donne au spectateur la possibilité de penser à ce qui est là et pourquoi.',
   'Il n’y a pas de mauvaises périodes : nous marchons sur du blanc avec des chaussures sales de toutes les nuances.',
   'Mes tableaux sont comme la musique : soit ils passent à côté, soit ils touchent l’âme.',
+  'On peut peindre sur une toile quelque chose de chaleureux, de doux et de proche, ou y appliquer une impulsion vive, contrastée et puissante. Dans les deux cas, il y a une idée et un sens. Si cela vous intéresse, vous pouvez commencer vos recherches par les titres de mes œuvres. Écrivez-moi, je vous expliquerai tout.',
 ];
 
 // Spanish translation of the artist's statement and notes. No new statements were added.
@@ -96,5 +97,6 @@ export const earlierThoughtsEs = [
   'El vacío es parte del arte: da al espectador la posibilidad de pensar qué hay ahí y para qué.',
   'No hay rachas negras: caminamos sobre blanco con zapatos sucios de los más diversos tonos.',
   'Mis cuadros son como la música: o pasan de largo o llegan al alma.',
+  'Se puede pintar sobre un lienzo algo cálido, suave y cercano, o aplicar en él un impulso vivo, contrastante y potente. En ambos casos hay una idea y un sentido. Si le interesa, puede empezar la búsqueda por los títulos de mis obras. Escríbame, se lo explicaré todo.',
 ];
 
