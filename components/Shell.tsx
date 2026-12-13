@@ -1,8 +1,8 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
-import { alternateLocalePath, localePath, ui, type Locale } from '../lib/i18n';
+import { Fragment, useState } from 'react';
+import { localeHref, localeLabels, localePath, locales, ui, type Locale } from '../lib/i18n';
 import { basePath } from '../lib/paths';
 
 const stripTrailingSlash = (path: string) => (path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path);
@@ -18,20 +18,19 @@ function pageLinks(locale: Locale) {
   ] as [string, string][];
 }
 
-function useLanguageSwitch() {
-  return alternateLocalePath(withoutBasePath(usePathname() || '/'));
-}
-
-// Two explicit options (RU / EN) so the language choice is visible in the header
-// on every page, including the home page.
+// Explicit options (RU / EN / FR / ES) so the language choice is visible in the
+// header on every page, including the home page.
 function LanguageSwitch({ locale }: { locale: Locale }) {
   const t = ui(locale);
-  const alternate = useLanguageSwitch();
-  const other = (target: Locale) => <Link href={alternate.href} hrefLang={target} lang={target} aria-label={target === 'ru' ? t.a11y.langRu : t.a11y.langEn}>{target === 'ru' ? 'RU' : 'EN'}</Link>;
+  const pathname = stripTrailingSlash(withoutBasePath(usePathname() || '/'));
+  const names: Record<Locale, string> = { ru: t.a11y.langRu, en: t.a11y.langEn, fr: t.a11y.langFr, es: t.a11y.langEs };
   return <span className="lang-switch" role="group" aria-label={t.a11y.langSwitch}>
-    {locale === 'ru' ? <span className="lang-current" aria-current="true">RU</span> : other('ru')}
-    <span className="lang-sep" aria-hidden="true">/</span>
-    {locale === 'en' ? <span className="lang-current" aria-current="true">EN</span> : other('en')}
+    {locales.map((target, i) => <Fragment key={target}>
+      {i > 0 && <span className="lang-sep" aria-hidden="true">/</span>}
+      {target === locale
+        ? <span className="lang-current" aria-current="true">{localeLabels[target]}</span>
+        : <Link href={localeHref(pathname, target)} hrefLang={target} lang={target} aria-label={names[target]}>{localeLabels[target]}</Link>}
+    </Fragment>)}
   </span>;
 }
 

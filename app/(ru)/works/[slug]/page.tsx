@@ -3,6 +3,7 @@ import WorkPage from '../../../../components/WorkPage';
 import artworks from '../../../../lib/artworks.json';
 import { getArtwork } from '../../../../lib/artworks';
 import { ui } from '../../../../lib/i18n';
+import { pageMetadata } from '../../../../lib/meta';
 
 export const dynamicParams = false;
 
@@ -11,8 +12,9 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const art = getArtwork((await params).slug, 'ru');
-  return { title: art?.title ?? ui('ru').work.notFound };
+  const slug = (await params).slug;
+  const art = getArtwork(slug, 'ru');
+  return pageMetadata('ru', `/works/${slug}`, art?.title ?? ui('ru').work.notFound);
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {

@@ -1,8 +1,11 @@
 import type { Metadata } from 'next';
 import WorksPage from '../../../../components/WorksPage';
 import { ui } from '../../../../lib/i18n';
+import { pageMetadata } from '../../../../lib/meta';
 
-export const metadata: Metadata = { title: ui('en').works.metaTitle };
+const t = ui('en').works;
+
+export const metadata: Metadata = pageMetadata('en', '/works', t.metaTitle);
 
 export default function Page() {
   return <WorksPage locale="en"/>;

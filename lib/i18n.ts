@@ -1,7 +1,8 @@
-export type Locale = 'ru' | 'en';
+export type Locale = 'ru' | 'en' | 'fr' | 'es';
 
 export const defaultLocale: Locale = 'ru';
-export const locales: Locale[] = ['ru', 'en'];
+export const locales: Locale[] = ['ru', 'en', 'fr', 'es'];
+export const localeLabels: Record<Locale, string> = { ru: 'RU', en: 'EN', fr: 'FR', es: 'ES' };
 
 const ru = {
   meta: {
@@ -18,6 +19,8 @@ const ru = {
     langSwitch: 'Язык сайта',
     langRu: 'Русская версия',
     langEn: 'Английская версия',
+    langFr: 'Французская версия',
+    langEs: 'Испанская версия',
   },
   nav: {
     works: 'Работы',
@@ -73,6 +76,7 @@ const ru = {
     secondary: 'Возможность приобретения уточняется у художника.',
     sameSeries: 'В той же серии',
     notFound: 'Работа не найдена',
+    seriesPrefix: 'Серия',
   },
   thoughts: {
     metaTitle: 'Мысли',
@@ -126,9 +130,11 @@ const ru = {
     error: 'Сервис не подтвердил отправку. Текст сохранен в форме. Попробуйте снова или отправьте его напрямую:',
     timeout: 'Сервис не ответил. Текст сохранен в форме. Попробуйте снова или отправьте его напрямую:',
     fallback: 'Отправить это сообщение на',
+    subject: 'Сообщение с сайта Андрея Маторина',
+    subjectArtwork: 'Запрос о картине {title}',
     mail: { name: 'Имя', contact: 'Контакт', painting: 'Картина', message: 'Сообщение' },
   },
-  gallery: { viewCloser: 'Рассмотреть ближе', close: 'Закрыть', photo: 'Фотография', extra: ' — дополнительная фотография' },
+  gallery: { viewCloser: 'Рассмотреть ближе', close: 'Закрыть', photo: 'Фотография', extra: ' — дополнительная фотография', zoom: 'Увеличить изображение' },
   pwa: { region: 'Приложение сайта', install: 'Установить сайт', update: 'Доступна новая версия. Обновить' },
   notFound: { eyebrow: 'Страница не найдена', title: 'Здесь пока пусто.', text: 'Возможно, работа находится в другом разделе.', link: 'Посмотреть картины' },
 };
@@ -148,6 +154,8 @@ const en: typeof ru = {
     langSwitch: 'Site language',
     langRu: 'Russian version',
     langEn: 'English version',
+    langFr: 'French version',
+    langEs: 'Spanish version',
   },
   nav: {
     works: 'Works',
@@ -203,6 +211,7 @@ const en: typeof ru = {
     secondary: 'Availability is confirmed with the artist.',
     sameSeries: 'More from this series',
     notFound: 'Work not found',
+    seriesPrefix: 'Series',
   },
   thoughts: {
     metaTitle: 'Thoughts',
@@ -256,55 +265,333 @@ const en: typeof ru = {
     error: 'The service did not confirm sending. Your text is saved in the form. Try again or send it directly:',
     timeout: 'The service did not respond. Your text is saved in the form. Try again or send it directly:',
     fallback: 'Send this message to',
+    subject: 'Message from Andrey Matorin’s website',
+    subjectArtwork: 'Inquiry about the painting {title}',
     mail: { name: 'Name', contact: 'Contact', painting: 'Painting', message: 'Message' },
   },
-  gallery: { viewCloser: 'View closer', close: 'Close', photo: 'Photo', extra: ' — additional photo' },
+  gallery: { viewCloser: 'View closer', close: 'Close', photo: 'Photo', extra: ' — additional photo', zoom: 'Enlarge' },
   pwa: { region: 'Site app', install: 'Install site', update: 'A new version is available. Update' },
   notFound: { eyebrow: 'Page not found', title: 'Nothing here yet.', text: 'The work may be in another section.', link: 'View the paintings' },
 };
 
-const dictionaries: Record<Locale, typeof ru> = { ru, en };
+const fr: typeof ru = {
+  meta: {
+    titleDefault: 'Andrey Matorin — Peinture',
+    titleTemplate: '%s — Andrey Matorin',
+    description: 'La peinture comme moyen de s’écouter. Œuvres, pensées et atelier de l’artiste Andrey Matorin.',
+    appleTitle: 'Matorin',
+  },
+  a11y: {
+    skip: 'Aller au contenu',
+    mainNav: 'Navigation principale',
+    footerNav: 'Navigation de pied de page',
+    appRegion: 'Application du site',
+    langSwitch: 'Langue du site',
+    langRu: 'Version russe',
+    langEn: 'Version anglaise',
+    langFr: 'Version française',
+    langEs: 'Version espagnole',
+  },
+  nav: {
+    works: 'Œuvres',
+    thoughts: 'Pensées',
+    studio: 'Atelier',
+    contact: 'Contact',
+    menu: 'Menu',
+    close: 'Fermer',
+  },
+  footer: { name: 'Andrey Matorin', tagline: 'Peinture. Pensées. Présence.' },
+  home: {
+    eyebrow: 'Peintures d’Andrey Matorin',
+    nameLines: ['Andrey', 'Matorin'],
+    quote: '« Je peins mes tableaux uniquement pour comprendre à quoi je pense. »',
+    ctaWorks: 'Voir les œuvres',
+    heroAlt: '« Éveil » sur un chevalet',
+    heroTitle: 'Éveil, 2026',
+    heroMaterials: 'Acrylique, technique mixte · 50 × 50 cm',
+    manifesto: 'La peinture comme moyen de s’écouter.',
+    featuredTitle: 'Œuvres choisies',
+    allWorks: 'Toutes les œuvres',
+    seriesTitle: 'Deux séries',
+    seriesSubtitle: 'Différentes formes d’une même conversation',
+    series: { energy: 'Énergie', flowers: 'Fleurs' },
+    seriesNotes: { energy: 'Mouvement et états intérieurs', flowers: 'Forme naturelle et ressenti' },
+    seriesAlt: { energy: 'Carrefour — série Énergie', flowers: 'Lanternes de nuit — série Fleurs' },
+    thoughtsEyebrow: 'Extraits des pensées de l’artiste',
+    thoughtsQuote: '« Le vide fait partie de l’art : il donne au spectateur la possibilité de penser à ce qui est là et pourquoi. »',
+    readThoughts: 'Lire les pensées',
+    studioTitle: 'Atelier',
+    studioAlt: 'Andrey Matorin avec ses tableaux dans son atelier',
+    studioEyebrow: 'Au plus près de l’artiste',
+    studioLines: ['Des tableaux, des pensées', 'et l’espace', 'où ils', 'prennent vie.'],
+    studioLink: 'Entrer dans l’atelier',
+  },
+  works: {
+    metaTitle: 'Œuvres',
+    eyebrow: 'Peinture',
+    title: 'Œuvres',
+    intro: ['Deux séries. Des états différents.', 'Chaque toile a son propre rythme.'],
+    loading: 'Chargement des œuvres…',
+    note: 'Le prix et la disponibilité sont discutés individuellement.',
+    filterLabel: 'Choisir une série',
+    all: 'Toutes les œuvres',
+  },
+  work: {
+    back: 'Toutes les œuvres',
+    year: 'Année',
+    size: 'Dimensions',
+    medium: 'Technique',
+    price: 'Prix sur demande',
+    ask: 'Demander le prix',
+    secondary: 'La disponibilité est confirmée avec l’artiste.',
+    sameSeries: 'Autres œuvres de cette série',
+    notFound: 'Œuvre introuvable',
+    seriesPrefix: 'Série',
+  },
+  thoughts: {
+    metaTitle: 'Pensées',
+    metaDescription: 'Les pensées d’Andrey Matorin sur la peinture, le temps, l’état intérieur et le caractère unique de chaque œuvre.',
+    eyebrow: 'Notes d’Andrey Matorin',
+    title: 'Pensées sur papier',
+    intro: ['Sur l’état intérieur, le silence', 'et le caractère unique de chaque toile.'],
+    statementTitle: 'Pourquoi je peins',
+    fullText: 'Texte complet sur l’artiste',
+    earlierTitle: 'Quelques autres pensées',
+    back: 'Retour aux tableaux',
+  },
+  studio: {
+    metaTitle: 'L’artiste et l’atelier',
+    metaDescription: 'Andrey Matorin sur la peinture abstraite, la technique mixte et la création comme moyen de se comprendre.',
+    eyebrow: 'Andrey Matorin',
+    title: 'Atelier',
+    intro: ['Un lieu où la pensée', 'devient peinture.'],
+    aboutLink: 'L’artiste',
+    coverAlt: 'Andrey Matorin dans l’atelier',
+    statementEyebrow: 'À la première personne',
+    statementTitle: 'L’artiste',
+    lead: '« Je peins parce que je suis et que je suis là. »',
+    thoughtsLink: 'Pensées sur papier',
+    captionAwakening: '« Éveil » dans l’atelier',
+    captionDepth: '« Profondeur » dans l’atelier',
+    endLines: ['Continuons la conversation', 'à travers les tableaux.'],
+    endLink: 'Voir les œuvres',
+  },
+  inquiry: {
+    eyebrow: 'Une conversation personnelle',
+    title: 'Parlons d’un tableau',
+    titleArtwork: 'Demander le prix',
+    intro: 'Si une œuvre vous touche, renseignez-vous sur son prix et discutez de l’acquisition avec l’artiste.',
+    introArtwork: 'Le prix et la disponibilité peuvent être confirmés avec l’artiste.',
+    artwork: 'Tableau',
+    optional: '(facultatif)',
+    none: 'Non sélectionné',
+    hidden: 'Laissez ce champ vide',
+    name: 'Votre nom',
+    contact: 'E-mail ou téléphone',
+    message: 'Message',
+    consent: 'J’accepte que mon nom, mes coordonnées et mon message soient transmis à l’artiste via FormSubmit afin qu’il puisse répondre à ma demande.',
+    send: 'Envoyer la demande',
+    sending: 'Envoi…',
+    price: 'Prix sur demande',
+    offline: 'Pas de connexion. Connectez-vous à Internet et réessayez — votre demande n’a pas encore été envoyée.',
+    missing: 'Indiquez votre nom et un e-mail ou un téléphone pour la réponse.',
+    success: 'Merci ! Votre demande a bien été envoyée.',
+    activation: 'La réception des messages du site est encore en cours d’activation, votre e-mail n’arrivera donc pas encore. Votre texte est conservé dans le formulaire — envoyez-le directement :',
+    error: 'Le service n’a pas confirmé l’envoi. Votre texte est conservé dans le formulaire. Réessayez ou envoyez-le directement :',
+    timeout: 'Le service n’a pas répondu. Votre texte est conservé dans le formulaire. Réessayez ou envoyez-le directement :',
+    fallback: 'Envoyer ce message à',
+    subject: 'Message depuis le site d’Andrey Matorin',
+    subjectArtwork: 'Demande concernant le tableau {title}',
+    mail: { name: 'Nom', contact: 'Contact', painting: 'Tableau', message: 'Message' },
+  },
+  gallery: { viewCloser: 'Voir de plus près', close: 'Fermer', photo: 'Photo', extra: ' — photo supplémentaire', zoom: 'Agrandir' },
+  pwa: { region: 'Application du site', install: 'Installer le site', update: 'Une nouvelle version est disponible. Mettre à jour' },
+  notFound: { eyebrow: 'Page introuvable', title: 'Pour l’instant, c’est vide.', text: 'L’œuvre se trouve peut-être dans une autre section.', link: 'Voir les tableaux' },
+};
+const es: typeof ru = {
+  meta: {
+    titleDefault: 'Andrey Matorin — Pintura',
+    titleTemplate: '%s — Andrey Matorin',
+    description: 'La pintura como forma de escucharse a uno mismo. Obras, pensamientos y taller del artista Andrey Matorin.',
+    appleTitle: 'Matorin',
+  },
+  a11y: {
+    skip: 'Ir al contenido',
+    mainNav: 'Navegación principal',
+    footerNav: 'Navegación del pie de página',
+    appRegion: 'Aplicación del sitio',
+    langSwitch: 'Idioma del sitio',
+    langRu: 'Versión rusa',
+    langEn: 'Versión inglesa',
+    langFr: 'Versión francesa',
+    langEs: 'Versión española',
+  },
+  nav: {
+    works: 'Obras',
+    thoughts: 'Pensamientos',
+    studio: 'Taller',
+    contact: 'Contacto',
+    menu: 'Menú',
+    close: 'Cerrar',
+  },
+  footer: { name: 'Andrey Matorin', tagline: 'Pintura. Pensamientos. Presencia.' },
+  home: {
+    eyebrow: 'Pinturas de Andrey Matorin',
+    nameLines: ['Andrey', 'Matorin'],
+    quote: '«Pinto mis cuadros solo para entender en qué estoy pensando».',
+    ctaWorks: 'Ver las obras',
+    heroAlt: '«Despertar» sobre un caballete',
+    heroTitle: 'Despertar, 2026',
+    heroMaterials: 'Acrílico, técnica mixta · 50 × 50 cm',
+    manifesto: 'La pintura como forma de escucharse a uno mismo.',
+    featuredTitle: 'Obras seleccionadas',
+    allWorks: 'Todas las obras',
+    seriesTitle: 'Dos series',
+    seriesSubtitle: 'Distintas formas de una misma conversación',
+    series: { energy: 'Energía', flowers: 'Flores' },
+    seriesNotes: { energy: 'Movimiento y estados interiores', flowers: 'Forma natural y vivencia' },
+    seriesAlt: { energy: 'Encrucijada — serie Energía', flowers: 'Farolillos nocturnos — serie Flores' },
+    thoughtsEyebrow: 'De los pensamientos del autor',
+    thoughtsQuote: '«El vacío es parte del arte: da al espectador la posibilidad de pensar qué hay ahí y para qué».',
+    readThoughts: 'Leer los pensamientos',
+    studioTitle: 'Taller',
+    studioAlt: 'Andrey Matorin con sus cuadros en el taller',
+    studioEyebrow: 'Cerca del artista',
+    studioLines: ['Cuadros, pensamientos', 'y el espacio', 'en el que', 'aparecen.'],
+    studioLink: 'Entrar en el taller',
+  },
+  works: {
+    metaTitle: 'Obras',
+    eyebrow: 'Pintura',
+    title: 'Obras',
+    intro: ['Dos series. Estados distintos.', 'Cada lienzo tiene su propio ritmo.'],
+    loading: 'Cargando obras…',
+    note: 'El precio y la disponibilidad se consultan individualmente.',
+    filterLabel: 'Elegir una serie',
+    all: 'Todas las obras',
+  },
+  work: {
+    back: 'Todas las obras',
+    year: 'Año',
+    size: 'Tamaño',
+    medium: 'Técnica',
+    price: 'Precio a consultar',
+    ask: 'Consultar el precio',
+    secondary: 'La disponibilidad se confirma con el artista.',
+    sameSeries: 'Más de esta serie',
+    notFound: 'Obra no encontrada',
+    seriesPrefix: 'Serie',
+  },
+  thoughts: {
+    metaTitle: 'Pensamientos',
+    metaDescription: 'Los pensamientos de Andrey Matorin sobre la pintura, el tiempo, el estado interior y la singularidad de cada obra.',
+    eyebrow: 'Notas de Andrey Matorin',
+    title: 'Pensamientos en papel',
+    intro: ['Sobre el estado interior, el silencio', 'y la singularidad de cada lienzo.'],
+    statementTitle: 'Por qué pinto',
+    fullText: 'Texto completo sobre el artista',
+    earlierTitle: 'Algunos pensamientos más',
+    back: 'Volver a los cuadros',
+  },
+  studio: {
+    metaTitle: 'El artista y el taller',
+    metaDescription: 'Andrey Matorin sobre la pintura abstracta, la técnica mixta y la creación como forma de comprenderse a sí mismo.',
+    eyebrow: 'Andrey Matorin',
+    title: 'Taller',
+    intro: ['Un lugar donde el pensamiento', 'se convierte en pintura.'],
+    aboutLink: 'El artista',
+    coverAlt: 'Andrey Matorin en el taller',
+    statementEyebrow: 'En primera persona',
+    statementTitle: 'El artista',
+    lead: '«Pinto porque soy y estoy aquí».',
+    thoughtsLink: 'Pensamientos en papel',
+    captionAwakening: '«Despertar» en el taller',
+    captionDepth: '«Profundidad» en el taller',
+    endLines: ['Sigamos la conversación', 'a través de los cuadros.'],
+    endLink: 'Ver las obras',
+  },
+  inquiry: {
+    eyebrow: 'Una conversación personal',
+    title: 'Hablemos de un cuadro',
+    titleArtwork: 'Consultar el precio',
+    intro: 'Si alguna obra te llega, pregunta por su precio y comenta la adquisición con el artista.',
+    introArtwork: 'El precio y la disponibilidad se pueden confirmar con el artista.',
+    artwork: 'Cuadro',
+    optional: '(opcional)',
+    none: 'No seleccionado',
+    hidden: 'Deja este campo vacío',
+    name: 'Tu nombre',
+    contact: 'Correo electrónico o teléfono',
+    message: 'Mensaje',
+    consent: 'Acepto que mi nombre, mis datos de contacto y mi mensaje se transmitan al artista mediante FormSubmit para que pueda responder a mi solicitud.',
+    send: 'Enviar consulta',
+    sending: 'Enviando…',
+    price: 'Precio a consultar',
+    offline: 'Sin conexión. Conéctate a internet e inténtalo de nuevo: la consulta aún no se ha enviado.',
+    missing: 'Indica tu nombre y un correo electrónico o teléfono para la respuesta.',
+    success: '¡Gracias! Tu consulta se ha enviado.',
+    activation: 'La recepción de mensajes del sitio todavía se está activando, así que el correo aún no llegará. Tu texto se ha conservado en el formulario; envíalo directamente:',
+    error: 'El servicio no ha confirmado el envío. Tu texto se ha conservado en el formulario. Inténtalo de nuevo o envíalo directamente:',
+    timeout: 'El servicio no ha respondido. Tu texto se ha conservado en el formulario. Inténtalo de nuevo o envíalo directamente:',
+    fallback: 'Enviar este mensaje a',
+    subject: 'Mensaje desde el sitio de Andrey Matorin',
+    subjectArtwork: 'Consulta sobre el cuadro {title}',
+    mail: { name: 'Nombre', contact: 'Contacto', painting: 'Cuadro', message: 'Mensaje' },
+  },
+  gallery: { viewCloser: 'Ver de cerca', close: 'Cerrar', photo: 'Foto', extra: ' — foto adicional', zoom: 'Ampliar la imagen' },
+  pwa: { region: 'Aplicación del sitio', install: 'Instalar el sitio', update: 'Hay una nueva versión disponible. Actualizar' },
+  notFound: { eyebrow: 'Página no encontrada', title: 'Aquí todavía no hay nada.', text: 'Puede que la obra esté en otra sección.', link: 'Ver los cuadros' },
+};
+const dictionaries: Record<Locale, typeof ru> = { ru, en, fr, es };
 
 export const ui = (locale: Locale) => dictionaries[locale];
 
-// Russian keeps the original URLs; English lives under /en.
+// Russian keeps the original URLs; other languages live under /en, /fr and /es.
 export const localePath = (locale: Locale, path = '/') =>
-  locale === 'ru' ? path : path === '/' ? '/en' : `/en${path}`;
+  locale === 'ru' ? path : path === '/' ? `/${locale}` : `/${locale}${path}`;
 
-export const otherLocale = (locale: Locale): Locale => (locale === 'ru' ? 'en' : 'ru');
+export const localeFromPath = (pathname: string): Locale => {
+  const segment = pathname.split('/')[1];
+  return segment !== 'ru' && locales.includes(segment as Locale) ? (segment as Locale) : 'ru';
+};
 
-// Map the current pathname (without base path) to the same page in the other language.
-export function alternateLocalePath(pathname: string): { href: string; locale: Locale } {
+// Map the current pathname (without base path) to the same page in another language.
+export function localeHref(pathname: string, target: Locale): string {
   const trimmed = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
-  if (trimmed === '/en' || trimmed.startsWith('/en/')) return { href: trimmed.slice(3) || '/', locale: 'ru' };
-  return { href: trimmed === '/' ? '/en' : `/en${trimmed}`, locale: 'en' };
+  const current = localeFromPath(trimmed);
+  const path = current === 'ru' ? trimmed || '/' : trimmed.slice(current.length + 1) || '/';
+  return localePath(target, path);
 }
 
-const quoted = (locale: Locale, text: string) => (locale === 'ru' ? `«${text}»` : `“${text}”`);
+const quotePairs: Record<Locale, [string, string]> = {
+  ru: ['«', '»'],
+  en: ['“', '”'],
+  fr: ['« ', ' »'],
+  es: ['«', '»'],
+};
+const quoted = (locale: Locale, text: string) => `${quotePairs[locale][0]}${text}${quotePairs[locale][1]}`;
 
 export const workTitleAlt = (locale: Locale, title: string) =>
-  `${quoted(locale, title)} — ${locale === 'ru' ? 'Андрей Маторин' : 'Andrey Matorin'}`;
+  `${quoted(locale, title)} — ${ui(locale).footer.name}`;
 
 export const galleryImageAlt = (locale: Locale, title: string, additional = false) =>
   quoted(locale, title) + (additional ? ui(locale).gallery.extra : '');
 
 export const galleryZoomLabel = (locale: Locale, title: string) =>
-  locale === 'ru' ? `Увеличить изображение ${quoted(locale, title)}` : `Enlarge ${quoted(locale, title)}`;
+  `${ui(locale).gallery.zoom} ${quoted(locale, title)}`;
 
 export const seriesLinkLabel = (locale: Locale, name: string) =>
-  locale === 'ru' ? `Серия ${quoted(locale, name)}` : `Series ${quoted(locale, name)}`;
+  `${ui(locale).work.seriesPrefix} ${quoted(locale, name)}`;
 
-export const inquirySubject = (locale: Locale, painting?: string) =>
-  painting
-    ? locale === 'ru'
-      ? `Запрос о картине ${quoted(locale, painting)}`
-      : `Inquiry about the painting ${quoted(locale, painting)}`
-    : locale === 'ru'
-      ? 'Сообщение с сайта Андрея Маторина'
-      : 'Message from Andrey Matorin’s website';
+export const inquirySubject = (locale: Locale, painting?: string) => {
+  const t = ui(locale).inquiry;
+  return painting ? t.subjectArtwork.replace('{title}', quoted(locale, painting)) : t.subject;
+};
 
 export function workCount(locale: Locale, count: number): string {
   if (locale === 'en') return `${count} ${count === 1 ? 'work' : 'works'}`;
+  if (locale === 'fr') return `${count} ${count <= 1 ? 'œuvre' : 'œuvres'}`;
+  if (locale === 'es') return `${count} ${count === 1 ? 'obra' : 'obras'}`;
   const tens = count % 100;
   const ones = count % 10;
   const word = ones === 1 && tens !== 11 ? 'работа' : ones >= 2 && ones <= 4 && (tens < 12 || tens > 14) ? 'работы' : 'работ';

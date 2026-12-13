@@ -8,12 +8,16 @@ const manifest=JSON.parse(await readFile('out/manifest.webmanifest','utf8'));
 assert.equal(manifest.scope,root);assert.equal(manifest.start_url,root);assert.equal(manifest.display,'standalone');
 for(const icon of manifest.icons){assert.ok(icon.src.startsWith(root));assert.ok((await stat('out'+icon.src.slice(base.length))).size>0)}
 const arts=JSON.parse(await readFile('lib/artworks.json','utf8'));
-const pages=[
-  ...['index.html','works/index.html','thoughts/index.html','studio/index.html',...arts.map(a=>`works/${a.slug}/index.html`)].map(page=>({page,lang:'ru',marker:'Андрей'})),
-  ...['en/index.html','en/works/index.html','en/thoughts/index.html','en/studio/index.html',...arts.map(a=>`en/works/${a.slug}/index.html`)].map(page=>({page,lang:'en',marker:'Andrey'})),
-];
+const languages=[['','ru','Андрей'],['en/','en','Andrey'],['fr/','fr','Œuvres'],['es/','es','Obras']];
+const pages=languages.flatMap(([prefix,lang,marker])=>[
+  `${prefix}index.html`,`${prefix}works/index.html`,`${prefix}thoughts/index.html`,`${prefix}studio/index.html`,...arts.map(a=>`${prefix}works/${a.slug}/index.html`),
+].map(page=>({page,lang,marker})));
 for(const {page,lang,marker} of pages){
  const html=await readFile('out/'+page,'utf8');assert.ok(html.includes(`<html lang="${lang}"`),`lang ${page}`);assert.ok(html.includes(marker),page);assert.ok(!html.includes('/api/inquiry'),page);
+ assert.ok(html.includes('class="lang-switch"'),`language switch ${page}`);
+ for(const label of ['RU','EN','FR','ES'])assert.ok(html.includes(`>${label}<`),`${label} switch ${page}`);
+ for(const alternate of ['ru','en','fr','es'])assert.ok(new RegExp(`hreflang="${alternate}"`,'i').test(html),`hreflang ${alternate} ${page}`);
+ assert.ok(!html.includes('Весной всё оживает'),`removed phrase ${page}`);
  for(const match of html.matchAll(/(?:src|href)="([^"#]+)"/g)){
   const url=match[1].replaceAll('&amp;','&');if(!url.startsWith('/'))continue;
   assert.ok(url.startsWith(root)||url===base,`Incorrect base path: ${page}: ${url}`);
@@ -26,4 +30,4 @@ for(const a of arts)for(const img of a.images)assert.ok((await stat('out'+img)).
 const sw=await readFile('out/sw.js','utf8');assert.ok(!sw.includes('= BUILD_CONFIG;'));assert.ok(sw.includes('skipWaiting'));assert.ok(sw.includes('addAll'));
 assert.ok((await stat('out/offline.html')).size>0);await stat('out/.nojekyll');
 const htmlFiles=(await files('out')).filter(p=>p.endsWith('.html')).length;
-console.log(`Static export passed: ${htmlFiles} HTML files, ${arts.length} works in 2 languages, scoped assets and links, PWA manifest/icons/worker, no API dependency. Base path: ${root}`);
+console.log(`Static export passed: ${htmlFiles} HTML files, ${arts.length} works in 4 languages, scoped assets and links, PWA manifest/icons/worker, no API dependency. Base path: ${root}`);

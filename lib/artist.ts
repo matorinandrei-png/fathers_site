@@ -1,3 +1,5 @@
+import { artistStatementEs, artistStatementFr, earlierThoughtsEs, earlierThoughtsFr, statementExcerptsEs, statementExcerptsFr } from './artistTranslations';
+
 export const artistEmail = 'matorin.andrei@gmail.com';
 
 // Текст автора: исправлены орфография, пунктуация и отдельные обороты.
@@ -99,6 +101,6 @@ const earlierThoughtsEn = [
   'My paintings are like music: they either pass you by or reach your soul.',
 ];
 
-export const artistStatements = { ru: artistStatementRu, en: artistStatementEn };
-export const statementExcerpts = { ru: statementExcerptsRu, en: statementExcerptsEn };
-export const earlierThoughts = { ru: earlierThoughtsRu, en: earlierThoughtsEn };
+export const artistStatements = { ru: artistStatementRu, en: artistStatementEn, fr: artistStatementFr, es: artistStatementEs };
+export const statementExcerpts = { ru: statementExcerptsRu, en: statementExcerptsEn, fr: statementExcerptsFr, es: statementExcerptsEs };
+export const earlierThoughts = { ru: earlierThoughtsRu, en: earlierThoughtsEn, fr: earlierThoughtsFr, es: earlierThoughtsEs };

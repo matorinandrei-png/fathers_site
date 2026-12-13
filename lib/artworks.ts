@@ -1,5 +1,6 @@
 import data from './artworks.json';
 import { assetPath } from './paths';
+import { artworkTranslation } from './artworkTranslations';
 import { ui, type Locale } from './i18n';
 
 export type SeriesKey = 'energy' | 'flowers';
@@ -16,16 +17,19 @@ export type Artwork = {
   images: string[];
 };
 
-const localize = (art: typeof data[number], locale: Locale): Artwork => ({
-  slug: art.slug,
-  title: locale === 'en' ? art.titleEn : art.title,
-  series: ui(locale).home.series[art.seriesKey as SeriesKey],
-  seriesKey: art.seriesKey as SeriesKey,
-  year: art.year,
-  size: locale === 'en' ? art.sizeEn : art.size,
-  medium: locale === 'en' ? art.mediumEn : art.medium,
-  images: art.images.map(assetPath),
-});
+const localize = (art: typeof data[number], locale: Locale): Artwork => {
+  const translation = artworkTranslation(art.slug, locale);
+  return {
+    slug: art.slug,
+    title: translation?.title ?? (locale === 'en' ? art.titleEn : art.title),
+    series: ui(locale).home.series[art.seriesKey as SeriesKey],
+    seriesKey: art.seriesKey as SeriesKey,
+    year: art.year,
+    size: translation ? translation.size ?? null : locale === 'en' ? art.sizeEn : art.size,
+    medium: translation ? translation.medium ?? null : locale === 'en' ? art.mediumEn : art.medium,
+    images: art.images.map(assetPath),
+  };
+};
 
 export const getArtworks = (locale: Locale): Artwork[] => data.map(art => localize(art, locale));
 export const getArtwork = (slug: string, locale: Locale) => getArtworks(locale).find(a => a.slug === slug);
