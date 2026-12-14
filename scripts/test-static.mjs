@@ -8,6 +8,9 @@ const manifest=JSON.parse(await readFile('out/manifest.webmanifest','utf8'));
 assert.equal(manifest.scope,root);assert.equal(manifest.start_url,root);assert.equal(manifest.display,'standalone');
 for(const icon of manifest.icons){assert.ok(icon.src.startsWith(root));assert.ok((await stat('out'+icon.src.slice(base.length))).size>0)}
 const arts=JSON.parse(await readFile('lib/artworks.json','utf8'));
+const rubPerEur=90;
+const displayPrice=(art,lang)=>lang==='ru'&&art.price!==null?{price:Math.round(art.price*rubPerEur),currency:'RUB'}:{price:art.price,currency:art.currency};
+const normalizeSpaces=s=>s.replace(/[\u00a0\u202f]/g,' ');
 const statuses=new Set(['available','reserved','sold']);
 for(const a of arts){
  assert.ok(statuses.has(a.status),`status ${a.slug}`);
@@ -56,6 +59,8 @@ for(const {page,lang} of pages){
  assert.ok(html.includes('application/ld+json'),`json-ld ${page}`);
  assert.ok(html.includes('"@type":"Person"'),`artist json-ld ${page}`);
  assert.ok(html.includes('"@type":"WebSite"'),`website json-ld ${page}`);
+ if(lang==='ru')assert.ok(!html.includes('€'),`no euro prices on RU page ${page}`);
+
  const art=arts.find(a=>page.endsWith(`works/${a.slug}/index.html`));
  if(art){
   assert.ok(html.includes('"@type":"VisualArtwork"'),`artwork json-ld ${page}`);
@@ -66,8 +71,16 @@ for(const {page,lang} of pages){
   assert.ok(artwork,`artwork node ${page}`);
   assert.equal(artwork.offers?.['@type'],'Offer',`offer json-ld ${page}`);
   assert.equal(artwork.offers.availability,`https://schema.org/${art.status==='sold'?'SoldOut':art.status==='reserved'?'LimitedAvailability':'InStock'}`,`offer availability ${page}`);
-  if(art.status==='available'&&art.price!==null){assert.equal(artwork.offers.price,art.price,`offer price ${page}`);assert.equal(artwork.offers.priceCurrency,art.currency,`offer currency ${page}`);assert.ok(html.includes('class="purchase-price"'),`price block ${page}`)}
+  const expected=displayPrice(art,lang);
+  if(art.status==='available'&&art.price!==null){assert.equal(artwork.offers.price,expected.price,`offer price ${page}`);assert.equal(artwork.offers.priceCurrency,expected.currency,`offer currency ${page}`);assert.ok(html.includes('class="purchase-price"'),`price block ${page}`)}
   else{assert.ok(!('price' in artwork.offers),`price hidden for ${art.slug}`);assert.ok(!html.includes('class="purchase-price"'),`no price block ${page}`)}
+  if(lang==='ru'){
+   assert.ok(!html.includes('€'),`no euro prices on RU page ${page}`);
+   if(art.status==='available'&&art.price!==null){
+    const formatted=normalizeSpaces(new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',minimumFractionDigits:0,maximumFractionDigits:0}).format(expected.price));
+    assert.ok(normalizeSpaces(html).includes(formatted),`ruble price ${formatted} on ${page}`);
+   }
+  }
  }
  if(page.endsWith('works/index.html'))assert.ok(html.includes('"@type":"CollectionPage"'),`collection json-ld ${page}`);
  if(page.endsWith('studio/index.html'))assert.ok(html.includes('"@type":"AboutPage"'),`about json-ld ${page}`);

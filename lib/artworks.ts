@@ -7,6 +7,10 @@ export type SeriesKey = 'energy' | 'flowers';
 export type ArtworkStatus = 'available' | 'reserved' | 'sold';
 
 export const priceCurrency = 'EUR';
+// Russian pages show the same retail prices in rubles at a fixed display rate.
+// Base prices and the pricing formula stay in EUR; update this rate for RU.
+export const rubPerEur = 90;
+export const rubCurrency = 'RUB';
 const statusValues: ArtworkStatus[] = ['available', 'reserved', 'sold'];
 
 export type Artwork = {
@@ -55,8 +59,16 @@ export function priceLabel(art: Artwork, locale: Locale): string {
   return isPriced(art) ? formatPrice(art.price, locale, art.currency) : t.price;
 }
 
+const localizePrice = (art: typeof data[number], locale: Locale) => {
+  const price = typeof art.price === 'number' ? art.price : null;
+  const currency = art.currency || priceCurrency;
+  if (price === null || locale !== 'ru') return { price, currency };
+  return { price: Math.round(price * rubPerEur), currency: rubCurrency };
+};
+
 const localize = (art: typeof data[number], locale: Locale): Artwork => {
   const translation = artworkTranslation(art.slug, locale);
+  const displayPrice = localizePrice(art, locale);
   return {
     slug: art.slug,
     title: translation?.title ?? (locale === 'en' ? art.titleEn : art.title),
@@ -65,8 +77,8 @@ const localize = (art: typeof data[number], locale: Locale): Artwork => {
     year: art.year,
     size: translation ? translation.size ?? null : locale === 'en' ? art.sizeEn : art.size,
     medium: translation ? translation.medium ?? null : locale === 'en' ? art.mediumEn : art.medium,
-    price: typeof art.price === 'number' ? art.price : null,
-    currency: art.currency || priceCurrency,
+    price: displayPrice.price,
+    currency: displayPrice.currency,
     status: statusValues.includes(art.status as ArtworkStatus) ? (art.status as ArtworkStatus) : 'available',
     images: art.images.map(assetPath),
   };
