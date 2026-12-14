@@ -8,13 +8,15 @@ export type ArtworkTranslation = {
 };
 
 const fr: Record<string, ArtworkTranslation> = {
-  tenderness: { title: 'Tendresse' },
+  tenderness: { title: 'Tendresse', size: '60 × 50 cm', medium: 'Acrylique, technique mixte' },
   'red-flowers': { title: 'Énergie des fleurs rouges' },
   doubt: { title: 'Doute', size: '50 × 40 cm', medium: 'Acrylique, technique mixte' },
   pressure: { title: 'Pression', size: '70 × 50 cm', medium: 'Acrylique, technique mixte' },
   revival: { title: 'Renouveau', size: 'Deux toiles, 60 × 30 cm chacune', medium: 'Acrylique, pâte texturée, technique mixte' },
   'night-lanterns': { title: 'Lanternes de nuit', size: '50 × 40 cm', medium: 'Acrylique, technique mixte' },
-  fall: { title: 'Chute des feuilles' },
+  fall: { title: 'Automne. L’année vers le coucher du soleil', size: '50 × 40 cm', medium: 'Peinture 3D en relief, acrylique, pâte texturée, technique mixte' },
+  'wedding-thoughts': { title: 'Pensées avant le mariage', size: 'Deux toiles, 50 × 70 cm chacune', medium: 'Acrylique, technique mixte' },
+  'cold-enchantment': { title: 'Envoûtement froid', size: '50 × 60 cm', medium: 'Acrylique, technique mixte' },
   crossroads: { title: 'Carrefour', size: '50 × 70 cm', medium: 'Acrylique, technique mixte' },
   waltz: { title: 'Valse', size: '30 × 40 cm', medium: 'Acrylique, technique mixte' },
   hello: { title: 'Bonjour', size: '30 × 40 cm', medium: 'Acrylique, technique mixte' },
@@ -30,13 +32,15 @@ const fr: Record<string, ArtworkTranslation> = {
 };
 
 const es: Record<string, ArtworkTranslation> = {
-  tenderness: { title: 'Ternura' },
+  tenderness: { title: 'Ternura', size: '60 × 50 cm', medium: 'Acrílico, técnica mixta' },
   'red-flowers': { title: 'Energía de las flores rojas' },
   doubt: { title: 'Duda', size: '50 × 40 cm', medium: 'Acrílico, técnica mixta' },
   pressure: { title: 'Presión', size: '70 × 50 cm', medium: 'Acrílico, técnica mixta' },
   revival: { title: 'Renacer', size: 'Dos lienzos, 60 × 30 cm cada uno', medium: 'Acrílico, pasta texturizada, técnica mixta' },
   'night-lanterns': { title: 'Farolillos nocturnos', size: '50 × 40 cm', medium: 'Acrílico, técnica mixta' },
-  fall: { title: 'Caída de las hojas' },
+  fall: { title: 'Otoño. El año hacia el atardecer', size: '50 × 40 cm', medium: 'Pintura 3D en relieve, acrílico, pasta texturizada, técnica mixta' },
+  'wedding-thoughts': { title: 'Pensamientos antes de la boda', size: 'Dos lienzos, 50 × 70 cm cada uno', medium: 'Acrílico, técnica mixta' },
+  'cold-enchantment': { title: 'Encanto frío', size: '50 × 60 cm', medium: 'Acrílico, técnica mixta' },
   crossroads: { title: 'Encrucijada', size: '50 × 70 cm', medium: 'Acrílico, técnica mixta' },
   waltz: { title: 'Vals', size: '30 × 40 cm', medium: 'Acrílico, técnica mixta' },
   hello: { title: 'Hola', size: '30 × 40 cm', medium: 'Acrílico, técnica mixta' },

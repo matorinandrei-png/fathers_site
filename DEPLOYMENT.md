@@ -28,6 +28,16 @@ Manifest: `out/manifest.webmanifest`. Иконки: `public/icons/`. Service wor
 
 Шрифты хранятся локально. Лицензии — `public/fonts/OFL-*.txt`. Иконка — монограмма «АМ», не новое изображение картины.
 
+## Поисковики и превью ссылок
+
+- `out/sitemap.xml` — все страницы четырех языков, hreflang-альтернативы и фотографии картин.
+- `out/robots.txt` — разрешает обход и указывает карту сайта; `Host` — чистый домен без пути.
+- Canonical и hreflang абсолютные. По умолчанию это `https://andrei-matorin.art` для корневой сборки и `https://mohoinad.github.io/fathers_site` для GitHub project Pages. Если адрес другой, задайте `NEXT_PUBLIC_SITE_URL` при сборке (без завершающего слэша).
+- Подтверждение владения: `GOOGLE_SITE_VERIFICATION` и `YANDEX_VERIFICATION` добавляются в метаданные, если заданы.
+- В GitHub Actions переменные берутся из Settings → Secrets and variables → Actions → Variables: `NEXT_PUBLIC_SITE_URL`, `GOOGLE_SITE_VERIFICATION`, `YANDEX_VERIFICATION`.
+- Обложки для Telegram/Pinterest/Facebook — `public/art/og/`. Пересборка: `npm run og`. Сборка сайта не запускает ее автоматически, поэтому после изменения картин нужно выполнить команду и закоммитить JPEG-файлы.
+- После публикации отправить `sitemap.xml` в Google Search Console, Яндекс Вебмастер и Bing Webmaster Tools.
+
 ## Команды
 
 ```sh

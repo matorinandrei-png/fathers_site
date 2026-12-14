@@ -6,10 +6,12 @@
     "dev": "next dev --hostname 0.0.0.0",
     "build": "next build && node scripts/build-pwa.mjs",
     "start": "node scripts/serve-static.mjs",
+    "og": "node scripts/prepare-og.mjs",
     "typecheck": "tsc --noEmit",
     "test:smoke": "node scripts/smoke-test.mjs",
     "test:static": "node scripts/test-static.mjs",
-    "test:pwa": "node scripts/service-worker.test.mjs"
+    "test:pwa": "node scripts/service-worker.test.mjs",
+    "price:report": "node scripts/price-report.mjs"
   },
   "dependencies": {
     "next": "16.5.1",

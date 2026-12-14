@@ -68,6 +68,7 @@ export default function Inquiry({ locale, artwork = '', compact = false }: { loc
   return <section className={compact ? 'inquiry compact' : 'inquiry section wrap'} id="contact">
     <div className="inquiry-intro"><span className="eyebrow">{t.eyebrow}</span><h2>{artwork ? t.titleArtwork : t.title}</h2>
       <p>{artwork ? t.introArtwork : t.intro}</p>
+      <p className="inquiry-location">{t.location}</p>
       <a className="contact-email" href={'mailto:' + artistEmail}>{artistEmail}</a>
     </div>
     <form onSubmit={submit} aria-busy={busy}>

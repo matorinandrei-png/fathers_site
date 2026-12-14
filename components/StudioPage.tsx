@@ -1,17 +1,21 @@
 import { Fragment } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import JsonLd from './JsonLd';
 import { assetPath } from '../lib/paths';
 import { artistEmail, artistStatements } from '../lib/artist';
+import { studioGraph } from '../lib/seo';
 import { localePath, ui, type Locale } from '../lib/i18n';
 
 export default function StudioPage({ locale }: { locale: Locale }) {
   const t = ui(locale).studio;
   return <div className="wrap page-space">
+    <JsonLd data={studioGraph(locale)}/>
     <div className="page-heading">
       <span className="eyebrow">{t.eyebrow}</span>
       <h1>{t.title}</h1>
       <p>{t.intro[0]}<br/>{t.intro[1]}</p>
+      <p className="studio-location">{t.location}</p>
       <a className="text-link small studio-about-link" href="#about">{t.aboutLink}</a>
     </div>
     <Image className="studio-cover" src={assetPath('/art/artist.webp')} alt={t.coverAlt} width={1800} height={1200} priority sizes="100vw"/>

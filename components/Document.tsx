@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react';
 import { Header, Footer } from './Shell';
+import JsonLd from './JsonLd';
 import Pwa from './Pwa';
 import { assetPath } from '../lib/paths';
+import { siteGraph } from '../lib/seo';
 import { ui, type Locale } from '../lib/i18n';
 import '../app/globals.css';
 
@@ -24,6 +26,7 @@ export default function Document({ locale, children }: { locale: Locale; childre
       <Header locale={locale} />
       <main id="main">{children}</main>
       <Footer locale={locale} />
+      <JsonLd data={siteGraph(locale)} />
       <Pwa locale={locale} />
     </body>
   </html>;

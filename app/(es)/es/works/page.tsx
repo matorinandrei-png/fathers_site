@@ -5,7 +5,7 @@ import { pageMetadata } from '../../../../lib/meta';
 
 const t = ui('es').works;
 
-export const metadata: Metadata = pageMetadata('es', '/works', t.metaTitle);
+export const metadata: Metadata = pageMetadata('es', '/works', t.metaTitle, t.metaDescription);
 
 export default function Page() {
   return <WorksPage locale="es"/>;
