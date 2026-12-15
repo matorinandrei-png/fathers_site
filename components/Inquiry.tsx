@@ -2,7 +2,7 @@
 import { useRef, useState } from 'react';
 import { artistEmail } from '../lib/artist';
 import { inquirySubject, ui, type Locale } from '../lib/i18n';
-import { inquiryOutcome, inquiryPageUrl } from '../lib/inquiry';
+import { inquiryOutcome, inquiryPageUrl, inquiryRequest } from '../lib/inquiry';
 const formEndpoint = `https://formsubmit.co/ajax/${artistEmail}`;
 const attemptTimeout = 12000;
 type MailFallback = { subject: string; body: string };
@@ -18,11 +18,7 @@ export default function Inquiry({ locale, artwork = '', compact = false }: { loc
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), attemptTimeout);
     try {
-      const response = await fetch(formEndpoint, {
-        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        credentials: 'omit', cache: 'no-store', redirect: 'error', referrerPolicy: 'strict-origin',
-        body: JSON.stringify(payload), signal: controller.signal,
-      });
+      const response = await fetch(formEndpoint, inquiryRequest(payload, controller.signal));
       const raw = await response.text();
       let result: { success?: unknown; message?: unknown } | null = null;
       try { result = JSON.parse(raw); } catch { result = null; }
