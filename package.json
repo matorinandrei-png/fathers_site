@@ -11,6 +11,7 @@
     "test:smoke": "node scripts/smoke-test.mjs",
     "test:static": "node scripts/test-static.mjs",
     "test:pwa": "node scripts/service-worker.test.mjs",
+    "test:inquiry": "node --test scripts/inquiry.test.mjs",
     "price:report": "node scripts/price-report.mjs"
   },
   "dependencies": {

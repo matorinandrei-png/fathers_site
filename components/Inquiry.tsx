@@ -2,6 +2,7 @@
 import { useRef, useState } from 'react';
 import { artistEmail } from '../lib/artist';
 import { inquirySubject, ui, type Locale } from '../lib/i18n';
+import { inquiryOutcome, inquiryPageUrl } from '../lib/inquiry';
 const formEndpoint = `https://formsubmit.co/ajax/${artistEmail}`;
 const attemptTimeout = 12000;
 type MailFallback = { subject: string; body: string };
@@ -19,6 +20,7 @@ export default function Inquiry({ locale, artwork = '', compact = false }: { loc
     try {
       const response = await fetch(formEndpoint, {
         method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        credentials: 'omit', cache: 'no-store', redirect: 'error', referrerPolicy: 'strict-origin',
         body: JSON.stringify(payload), signal: controller.signal,
       });
       const raw = await response.text();
@@ -34,6 +36,7 @@ export default function Inquiry({ locale, artwork = '', compact = false }: { loc
     const form = event.currentTarget;
     const fields = new FormData(form);
     if (fields.get('_honey')) return;
+    if (fields.get('consent') !== 'on' || !form.reportValidity()) return;
     const name = String(fields.get('name') || '').trim();
     const contact = String(fields.get('contact') || '').trim();
     if (!name || !contact) { setStatus(t.missing); return; }
@@ -42,7 +45,7 @@ export default function Inquiry({ locale, artwork = '', compact = false }: { loc
     const subject = inquirySubject(locale, painting || undefined);
     const payload: Record<string, string> = {
       name, contact, artwork: painting || t.none, message,
-      _subject: subject, _url: window.location.href, _template: 'table', _honey: '',
+      _subject: subject, _url: inquiryPageUrl(window.location.href), _template: 'table', _honey: '',
     };
     if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) payload.email = contact;
     const directMail: MailFallback = {
@@ -53,13 +56,14 @@ export default function Inquiry({ locale, artwork = '', compact = false }: { loc
     sending.current = true; setBusy(true); setStatus(''); setFallback(null);
     try {
       const { response, result } = await post(payload);
-      if (response.ok && result && (result.success === true || result.success === 'true')) {
+      const outcome = inquiryOutcome(response.ok, result);
+      if (outcome === 'success') {
         setStatus(t.success);
         form.reset();
         return;
       }
       setFallback(directMail);
-      setStatus(result && /activat/i.test(String(result.message)) ? t.activation : t.error);
+      setStatus(outcome === 'activation' ? t.activation.replace('{email}', artistEmail) : t.error);
     } catch {
       setFallback(directMail);
       setStatus(t.timeout);

@@ -19,10 +19,14 @@ npm run typecheck
 npm run build
 npm run test:static
 npm run test:pwa
+npm run test:inquiry
 npm run price:report
 ```
 
 Работающий статический сервер можно дополнительно проверить через `npm run test:smoke` и `node scripts/check-images.mjs`. После сборки для вложенного пути задать этим проверкам `TEST_BASE_URL=http://localhost:3000/fathers_site`.
+
+Если форма не доставляет письма, см. [диагностику FormSubmit](DEPLOYMENT.md#если-formsubmit-не-доставляет-письма).
+SMTP-доступов в этой схеме нет; правила хранения настоящих секретов — [SECURITY.md](SECURITY.md).
 
 ## Поиск и превью ссылок
 
