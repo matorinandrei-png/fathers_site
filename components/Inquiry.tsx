@@ -2,9 +2,8 @@
 import { useRef, useState } from 'react';
 import { artistEmail } from '../lib/artist';
 import { inquirySubject, ui, type Locale } from '../lib/i18n';
-import { inquiryOutcome, inquiryPageUrl, inquiryRequest } from '../lib/inquiry';
+import { inquiryOutcome, inquiryPageUrl, inquiryRequest, inquirySlowNoticeMs, inquiryTimeoutMs } from '../lib/inquiry';
 const formEndpoint = `https://formsubmit.co/ajax/${artistEmail}`;
-const attemptTimeout = 12000;
 type MailFallback = { subject: string; body: string };
 const mailtoHref = ({ subject, body }: MailFallback) =>
   `mailto:${artistEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -14,16 +13,17 @@ export default function Inquiry({ locale, artwork = '', compact = false }: { loc
   const [fallback, setFallback] = useState<MailFallback | null>(null);
   const [busy, setBusy] = useState(false);
   const sending = useRef(false);
-  async function post(payload: Record<string, string>) {
+  async function post(payload: Record<string, string>, onSlow: () => void) {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), attemptTimeout);
+    const timeout = setTimeout(() => controller.abort(), inquiryTimeoutMs);
+    const slowNotice = setTimeout(onSlow, inquirySlowNoticeMs);
     try {
       const response = await fetch(formEndpoint, inquiryRequest(payload, controller.signal));
       const raw = await response.text();
       let result: { success?: unknown; message?: unknown } | null = null;
       try { result = JSON.parse(raw); } catch { result = null; }
       return { response, result };
-    } finally { clearTimeout(timeout); }
+    } finally { clearTimeout(timeout); clearTimeout(slowNotice); }
   }
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -49,11 +49,12 @@ export default function Inquiry({ locale, artwork = '', compact = false }: { loc
       body: [`${t.mail.name}: ${name}`, `${t.mail.contact}: ${contact}`, painting ? `${t.mail.painting}: ${painting}` : '', message ? `${t.mail.message}: ${message}` : '']
         .filter(Boolean).join('\n\n'),
     };
-    sending.current = true; setBusy(true); setStatus(''); setFallback(null);
+    sending.current = true; setBusy(true); setStatus(t.waiting); setFallback(null);
     try {
-      const { response, result } = await post(payload);
+      const { response, result } = await post(payload, () => { setFallback(directMail); setStatus(t.slow); });
       const outcome = inquiryOutcome(response.ok, result);
       if (outcome === 'success') {
+        setFallback(null);
         setStatus(t.success);
         form.reset();
         return;

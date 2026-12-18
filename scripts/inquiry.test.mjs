@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { inquiryOutcome, inquiryPageUrl, inquiryRequest } from '../lib/inquiry.ts';
+import { inquiryOutcome, inquiryPageUrl, inquiryRequest, inquirySlowNoticeMs, inquiryTimeoutMs } from '../lib/inquiry.ts';
 
 test('form request avoids preflight-triggering headers and preserves Unicode and special characters', async () => {
   const payload = {
@@ -34,6 +34,17 @@ test('activation is not delivery, even if the response contains success', () => 
   for (const success of [true, 'true', false, 'false']) {
     assert.equal(inquiryOutcome(true, { success, message: 'This form needs Activation' }), 'activation');
   }
+});
+
+test('a slow FormSubmit answer is awaited instead of aborting the submission', () => {
+  const init = inquiryRequest({ name: 'Андрей' }, new AbortController().signal);
+  assert.equal(init.keepalive, true);
+  const request = new Request('https://example.test/inquiry', init);
+  assert.equal(request.keepalive, true);
+  // FormSubmit from Russia confirmed success only after 73 seconds; the old
+  // 12-second abort cancelled the POST before the service answered.
+  assert.ok(inquiryTimeoutMs >= 90000, `timeout ${inquiryTimeoutMs} ms is shorter than a real FormSubmit answer`);
+  assert.ok(inquirySlowNoticeMs > 0 && inquirySlowNoticeMs < inquiryTimeoutMs);
 });
 
 test('private URL parameters never go to the mail provider', () => {
