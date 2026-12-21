@@ -42,3 +42,9 @@
 .purchase>p.purchase-status{display:inline-block;padding:6px 10px;border:1px solid var(--line);font:11px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 @media(max-width:760px){.purchase>p.purchase-price{font-size:30px}}
 
+/* Artist’s text about each work, shown under the gallery on the work page. */
+.work-description{margin-top:90px;max-width:680px}
+.work-description h2{font-size:42px;margin-bottom:24px}
+.work-description p{font-size:18px;line-height:1.85;color:#454540;margin:0 0 20px;text-wrap:pretty}
+.work-description p:last-child{margin-bottom:0}
+@media(max-width:760px){.work-description{margin-top:60px}.work-description h2{font-size:34px}.work-description p{font-size:17px;line-height:1.75}}

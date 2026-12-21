@@ -48,6 +48,10 @@ export default function WorkPage({ slug, locale }: { slug: string; locale: Local
         <ShareWork locale={locale} url={pageUrl(locale, `/works/${art.slug}`)} image={absoluteUrl(artworkShareImage(art.slug))} title={art.title}/>
       </div>
     </div>
+    {art.description.length > 0 && <section className="work-description">
+      <h2>{t.about}</h2>
+      {art.description.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+    </section>}
     <Inquiry locale={locale} artwork={art.title} compact/>
     <section className="section">
       <div className="section-heading"><h2>{t.sameSeries}</h2></div>
