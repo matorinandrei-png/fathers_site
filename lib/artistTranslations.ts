@@ -4,7 +4,8 @@ export const artistStatementFr = [
     title: 'Comment je travaille',
     paragraphs: [
       'Je peins des tableaux abstraits. Je travaille en technique mixte : acrylique fluide, pâtes texturées et feuille d’or.',
-      'Pourquoi et comment je fais cela ? Souvent, je ne peux pas répondre précisément. C’est l’automne : tout meurt ou s’endort lentement. Un besoin puissant de l’exprimer sur la toile apparaît. Ces émotions, ces formes de l’état intérieur, me sont plus faciles à transmettre avec la peinture.',
+      'Pourquoi et comment je fais cela ? Souvent, je ne peux pas répondre précisément.',
+      'Devant moi, une toile vide. Autour, le monde le plus divers et encore indéfini, chaotique. Je prends mes pinceaux et je commence à établir sur la toile les lois du monde que je sens et que je vois. La main ne tombe presque jamais exactement sur l’idée. Mais j’ai le temps de transmettre un fragment de mon monde ; les lois de cette réalité deviennent plus compréhensibles (conscientes et visibles). Pour moi, c’est l’un des rares moyens de digérer ce qui m’arrive.',
     ],
   },
   {
@@ -55,7 +56,8 @@ export const artistStatementEs = [
     title: 'Cómo trabajo',
     paragraphs: [
       'Pinto cuadros abstractos. Trabajo con técnica mixta: acrílico líquido, pastas texturizadas y pan de oro.',
-      '¿Para qué y por qué lo hago? A menudo no puedo responder con precisión. Es otoño: todo muere o se adormece lentamente. Surge una necesidad poderosa de expresarlo en el lienzo. Estas emociones, estas formas del estado interior, me resultan más fáciles de transmitir con la pintura.',
+      '¿Para qué y por qué lo hago? A menudo no puedo responder con precisión.',
+      'Ante mí, un lienzo vacío. Alrededor, el mundo más diverso y todavía indefinido, caótico. Tomo los pinceles y empiezo a establecer en el lienzo las leyes del mundo que siento y veo. La mano casi nunca acierta exactamente con la idea. Pero consigo transmitir un tramo de mi mundo; las leyes de esa realidad se vuelven más comprensibles (conscientes y visibles). Para mí es una de las pocas formas de digerir lo que me está pasando.',
     ],
   },
   {

@@ -8,7 +8,8 @@ const artistStatementRu = [
     title: 'Как я работаю',
     paragraphs: [
       'Пишу абстрактные картины. Работаю в смешанной технике: использую жидкий акрил, текстурные пасты и поталь.',
-      'Для чего и почему я это делаю? Зачастую не могу ответить конкретно. На дворе осень: всё медленно либо отмирает, либо засыпает. Возникает мощная потребность выразить это на холсте. Эти эмоции, формы внутреннего состояния мне легче передать красками.',
+      'Для чего и почему я это делаю? Зачастую не могу ответить конкретно.',
+      'Передо мной пустой холст. Вокруг мир самый разнообразный и пока неопределённый, хаотичный. Я беру кисти и начинаю устанавливать на холсте законы того мира, который я чувствую и вижу. Рука почти всегда не попадает точно по идее. Но какой-то отрезок моего мира я успеваю передать, законы этой реальности становятся более понятными (осознанными и видимыми). Для меня это один из немногих способов переварить то, что со мной происходит.',
     ],
   },
   {
@@ -40,7 +41,8 @@ const artistStatementEn = [
     title: 'How I work',
     paragraphs: [
       'I paint abstract pictures. I work in mixed media: liquid acrylic, texture pastes and gold leaf.',
-      'Why do I do this? Often I cannot answer precisely. It is autumn: everything is slowly either dying back or falling asleep. A strong need arises to express this on canvas. These emotions, these forms of an inner state, are easier for me to convey in paint.',
+      'Why do I do this? Often I cannot answer precisely.',
+      'In front of me is an empty canvas. Around me the world is at its most diverse and still undefined, chaotic. I take up my brushes and begin to establish on the canvas the laws of the world that I feel and see. My hand almost never lands exactly on the idea. But I do manage to convey some stretch of my world, and the laws of this reality become clearer (more conscious and visible). For me this is one of the few ways to digest what is happening to me.',
     ],
   },
   {
