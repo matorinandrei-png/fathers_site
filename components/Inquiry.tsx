@@ -2,8 +2,7 @@
 import { useRef, useState } from 'react';
 import { artistEmail } from '../lib/artist';
 import { inquirySubject, ui, type Locale } from '../lib/i18n';
-import { inquiryOutcome, inquiryPageUrl, inquiryRequest, inquirySlowNoticeMs, inquiryTimeoutMs } from '../lib/inquiry';
-const formEndpoint = `https://formsubmit.co/ajax/${artistEmail}`;
+import { inquiryChannelTimeoutMs, inquiryKeys, inquiryPageUrl, inquiryReply, inquiryRoutes, inquirySlowNoticeMs, type InquiryData, type InquiryOutcome } from '../lib/inquiry';
 type MailFallback = { subject: string; body: string };
 const mailtoHref = ({ subject, body }: MailFallback) =>
   `mailto:${artistEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -13,17 +12,25 @@ export default function Inquiry({ locale, artwork = '', compact = false }: { loc
   const [fallback, setFallback] = useState<MailFallback | null>(null);
   const [busy, setBusy] = useState(false);
   const sending = useRef(false);
-  async function post(payload: Record<string, string>, onSlow: () => void) {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), inquiryTimeoutMs);
-    const slowNotice = setTimeout(onSlow, inquirySlowNoticeMs);
-    try {
-      const response = await fetch(formEndpoint, inquiryRequest(payload, controller.signal));
-      const raw = await response.text();
-      let result: { success?: unknown; message?: unknown } | null = null;
-      try { result = JSON.parse(raw); } catch { result = null; }
-      return { response, result };
-    } finally { clearTimeout(timeout); clearTimeout(slowNotice); }
+  // Channels are tried in order: EmailJS answers in seconds through the
+  // artist's own Gmail, Formspree backs it up, FormSubmit is the slow last
+  // resort. A failed channel hands the same message to the next one.
+  async function deliver(data: InquiryData): Promise<InquiryOutcome | 'unreachable'> {
+    const routes = inquiryRoutes(data, { ...inquiryKeys, formSubmitEmail: artistEmail });
+    let replied: InquiryOutcome | null = null;
+    for (const route of routes) {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), inquiryChannelTimeoutMs[route.channel]);
+      try {
+        const response = await fetch(route.endpoint, { ...route.request, signal: controller.signal });
+        const outcome = inquiryReply(route.channel, response.ok, await response.text());
+        if (outcome === 'success') return 'success';
+        if (outcome === 'activation' || !replied) replied = outcome;
+      } catch {
+        // Network failure or timeout: try the next channel.
+      } finally { clearTimeout(timeout); }
+    }
+    return replied || 'unreachable';
   }
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -39,20 +46,20 @@ export default function Inquiry({ locale, artwork = '', compact = false }: { loc
     const painting = String(fields.get('artwork') || '').trim();
     const message = String(fields.get('message') || '').trim();
     const subject = inquirySubject(locale, painting || undefined);
-    const payload: Record<string, string> = {
-      name, contact, artwork: painting || t.none, message,
-      _subject: subject, _url: inquiryPageUrl(window.location.href), _template: 'table', _honey: '',
+    const data: InquiryData = {
+      name, contact, artwork: painting || t.none, message, subject,
+      pageUrl: inquiryPageUrl(window.location.href),
     };
-    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) payload.email = contact;
     const directMail: MailFallback = {
       subject,
       body: [`${t.mail.name}: ${name}`, `${t.mail.contact}: ${contact}`, painting ? `${t.mail.painting}: ${painting}` : '', message ? `${t.mail.message}: ${message}` : '']
         .filter(Boolean).join('\n\n'),
     };
     sending.current = true; setBusy(true); setStatus(t.waiting); setFallback(null);
+    // The slow notice covers the whole chain, not a single request.
+    const slowNotice = setTimeout(() => { setFallback(directMail); setStatus(t.slow); }, inquirySlowNoticeMs);
     try {
-      const { response, result } = await post(payload, () => { setFallback(directMail); setStatus(t.slow); });
-      const outcome = inquiryOutcome(response.ok, result);
+      const outcome = await deliver(data);
       if (outcome === 'success') {
         setFallback(null);
         setStatus(t.success);
@@ -60,11 +67,8 @@ export default function Inquiry({ locale, artwork = '', compact = false }: { loc
         return;
       }
       setFallback(directMail);
-      setStatus(outcome === 'activation' ? t.activation.replace('{email}', artistEmail) : t.error);
-    } catch {
-      setFallback(directMail);
-      setStatus(t.timeout);
-    } finally { sending.current = false; setBusy(false); }
+      setStatus(outcome === 'activation' ? t.activation.replace('{email}', artistEmail) : outcome === 'error' ? t.error : t.timeout);
+    } finally { clearTimeout(slowNotice); sending.current = false; setBusy(false); }
   }
   return <section className={compact ? 'inquiry compact' : 'inquiry section wrap'} id="contact">
     <div className="inquiry-intro"><span className="eyebrow">{t.eyebrow}</span><h2>{artwork ? t.titleArtwork : t.title}</h2>
