@@ -15,6 +15,16 @@
     "status": "available",
     "images": [
       "/art/tenderness-0.webp"
+    ],
+    "description": [
+      "Картина олицетворяет тёплое, мягкое чувство привязанности и заботы.",
+      "Здесь лёгкое прикосновение, желание тянуться вверх, беречь, утешать и защищать.",
+      "В этой работе нет требовательной и страстной любви. Здесь пастельные тона, плавные линии, размытые формы. Но в то же время это скрытая форма силы: это не слабость, это внутренняя устойчивость."
+    ],
+    "descriptionEn": [
+      "The painting embodies a warm, gentle feeling of attachment and care.",
+      "Here there is a light touch, a desire to reach upwards, to cherish, to comfort and to protect.",
+      "In this work there is no demanding or passionate love. Here there are pastel tones, smooth lines, blurred forms. But at the same time this is a hidden form of strength: it is not weakness, it is inner steadiness."
     ]
   },
   {
@@ -34,24 +44,6 @@
     "images": [
       "/art/red-flowers-0.webp",
       "/art/red-flowers-1.webp"
-    ]
-  },
-  {
-    "slug": "doubt",
-    "title": "Сомнение",
-    "titleEn": "Doubt",
-    "series": "Цветы",
-    "seriesKey": "flowers",
-    "year": 2026,
-    "size": "50 × 40 см",
-    "sizeEn": "50 × 40 cm",
-    "medium": "Акрил, смешанная техника",
-    "mediumEn": "Acrylic, mixed media",
-    "price": 560,
-    "currency": "EUR",
-    "status": "available",
-    "images": [
-      "/art/doubt-0.webp"
     ]
   },
   {
@@ -166,26 +158,6 @@
       "Autumn. The year towards sunset. A painting about the arrival of a late season, the approaching end of the natural cycle and the fading of life force.",
       "The colours of nature change: from saturated green to a short, revolutionary red with shades, and finally to a fading, gradually paling yellow. For me this is maturity, but at the same time a withering, a transition from activity to calm.",
       "We will wait a little — and spring will come, and then we will fill everyone with our energy. But later. Now it is autumn. A time for sadness."
-    ]
-  },
-  {
-    "slug": "wedding-thoughts",
-    "title": "Мысли перед свадьбой",
-    "titleEn": "Thoughts Before the Wedding",
-    "series": "Цветы",
-    "seriesKey": "flowers",
-    "year": 2026,
-    "size": "Два холста, 50 × 70 см каждый",
-    "sizeEn": "Two canvases, 50 × 70 cm each",
-    "medium": "Акрил, смешанная техника",
-    "mediumEn": "Acrylic, mixed media",
-    "price": 1760,
-    "currency": "EUR",
-    "status": "available",
-    "images": [
-      "/art/wedding-thoughts-0.webp",
-      "/art/wedding-thoughts-1.webp",
-      "/art/wedding-thoughts-2.webp"
     ]
   },
   {
@@ -540,6 +512,90 @@
       "In this painting I showed my sensations of the colour of the impulses of energy radiation, my colour hearing. The sources of the impulses are different; they intersect and interact.",
       "In reality it may be so, or it may be somehow otherwise. Let us think together.",
       "This is a subjective symbolism."
+    ]
+  },
+  {
+    "slug": "something-created",
+    "title": "Что-то создалось",
+    "titleEn": "Something Has Come to Be",
+    "series": "Энергия",
+    "seriesKey": "energy",
+    "year": 2026,
+    "size": "45 × 55 см",
+    "sizeEn": "45 × 55 cm",
+    "medium": "Акрил, смешанная техника",
+    "mediumEn": "Acrylic, mixed media",
+    "price": 690,
+    "currency": "EUR",
+    "status": "available",
+    "images": [
+      "/art/something-created-0.webp"
+    ],
+    "description": [
+      "Ну вот оно и возникло, появилось, но пока не сложилось.",
+      "Процесс как раз идёт на этой картине. Он, похоже, неожиданный и неясный. Объективный. Мне бы поточнее определить это недоумение. Но «кошки» скребут на душе у каждого свои.",
+      "Так бывает: возникают предчувствия — что-то создалось внутри!"
+    ],
+    "descriptionEn": [
+      "Well, here it is: it has arisen, appeared, but has not yet taken shape.",
+      "The process is unfolding right on this canvas. It seems unexpected and unclear. Objective. I wish I could define this perplexity more precisely. But the “cats” scratching at the soul are different for each of us.",
+      "That is how it happens: forebodings arise — something has come to be inside!"
+    ]
+  },
+  {
+    "slug": "doubt",
+    "title": "Сомнение",
+    "titleEn": "Doubt",
+    "series": "Энергия",
+    "seriesKey": "energy",
+    "year": 2026,
+    "size": "50 × 40 см",
+    "sizeEn": "50 × 40 cm",
+    "medium": "Акрил, смешанная техника",
+    "mediumEn": "Acrylic, mixed media",
+    "price": 560,
+    "currency": "EUR",
+    "status": "available",
+    "images": [
+      "/art/doubt-0.webp"
+    ],
+    "description": [
+      "Всё красиво вокруг, всё прекрасно. А в душе, где-то в глубине, — внутренний конфликт: разум и чувства не приходят к единой гармонии.",
+      "Эта картина о сомнении, о состоянии неуверенности, колебания. Но любой конфликт — это и метод познания, а следовательно, и двигатель роста.",
+      "Так что — вперёд, к новым свершениям!"
+    ],
+    "descriptionEn": [
+      "Everything around is beautiful, everything is wonderful. And in the soul, somewhere deep inside, there is an inner conflict: reason and feelings do not come to a single harmony.",
+      "This painting is about doubt, about a state of uncertainty, of hesitation. But any conflict is also a method of cognition, and therefore an engine of growth.",
+      "So — forward to new achievements!"
+    ]
+  },
+  {
+    "slug": "wedding-thoughts",
+    "title": "Мысли перед свадьбой",
+    "titleEn": "Thoughts Before the Wedding",
+    "series": "Энергия",
+    "seriesKey": "energy",
+    "year": 2026,
+    "size": "Два холста, 50 × 70 см каждый",
+    "sizeEn": "Two canvases, 50 × 70 cm each",
+    "medium": "Акрил, смешанная техника",
+    "mediumEn": "Acrylic, mixed media",
+    "price": 1760,
+    "currency": "EUR",
+    "status": "available",
+    "images": [
+      "/art/wedding-thoughts-0.webp",
+      "/art/wedding-thoughts-1.webp",
+      "/art/wedding-thoughts-2.webp"
+    ],
+    "description": [
+      "Эта работа отослала меня к древнему славянскому свадебному обряду — бане невесты.",
+      "Тут суть далеко не в гигиене. Здесь символическое умирание и возрождение: через ритуальное омовение она «умирает» в прежнем статусе и возрождается в новом. Он тоже прощается с прошлым и принимает на себя новые обязательства."
+    ],
+    "descriptionEn": [
+      "This work sent me back to an ancient Slavic wedding rite: the bride’s bath.",
+      "The point here is far from hygiene. Here there is a symbolic dying and rebirth: through ritual washing she “dies” in her former status and is reborn in a new one. He, too, says goodbye to the past and takes on new obligations."
     ]
   }
 ]

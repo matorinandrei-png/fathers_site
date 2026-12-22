@@ -49,6 +49,6 @@ Pin description (EN): `Andrey Matorin, "Title", 2026. Acrylic and mixed media, [
 
 ## Короткий пресс-релиз
 
-**RU.** Андрей Маторин представляет онлайн-каталог из 21 абстрактной работы 2026 года. Проект объединяет две серии — «Энергия» и «Цветы» — и доступен на четырёх языках. Сайт создан как витрина для коллекционеров, дизайнеров интерьеров и арт-консультантов: детальные фотографии, информация о техниках, прямые контакты с автором. Оригиналы, единственные экземпляры. Цены и наличие указаны на странице каждой работы.
+**RU.** Андрей Маторин представляет онлайн-каталог из 22 абстрактных работ 2026 года. Проект объединяет две серии — «Энергия» и «Цветы» — и доступен на четырёх языках. Сайт создан как витрина для коллекционеров, дизайнеров интерьеров и арт-консультантов: детальные фотографии, информация о техниках, прямые контакты с автором. Оригиналы, единственные экземпляры. Цены и наличие указаны на странице каждой работы.
 
-**EN.** Andrey Matorin presents an online catalogue of 21 abstract works from 2026. The project brings together two series, Energy and Flowers, and is available in four languages. The site is designed for collectors, interior designers and art advisors: detailed photography, information on materials, and direct contact with the artist. One-of-a-kind originals. Prices and availability are shown on each work’s page.
+**EN.** Andrey Matorin presents an online catalogue of 22 abstract works from 2026. The project brings together two series, Energy and Flowers, and is available in four languages. The site is designed for collectors, interior designers and art advisors: detailed photography, information on materials, and direct contact with the artist. One-of-a-kind originals. Prices and availability are shown on each work’s page.

@@ -13,6 +13,7 @@ const fr: Record<string, ArtworkTranslation> = {
   tenderness: { title: 'Tendresse', size: '60 × 50 cm', medium: 'Acrylique, technique mixte' },
   'red-flowers': { title: 'Énergie des fleurs rouges' },
   doubt: { title: 'Doute', size: '50 × 40 cm', medium: 'Acrylique, technique mixte' },
+  'something-created': { title: 'Quelque chose s’est créé', size: '45 × 55 cm', medium: 'Acrylique, technique mixte' },
   pressure: { title: 'Pression', size: '70 × 50 cm', medium: 'Acrylique, technique mixte' },
   revival: { title: 'Renouveau', size: 'Deux toiles, 60 × 30 cm chacune', medium: 'Acrylique, pâte texturée, technique mixte' },
   'night-lanterns': { title: 'Lanternes de nuit', size: '50 × 40 cm', medium: 'Acrylique, technique mixte' },
@@ -37,6 +38,7 @@ const es: Record<string, ArtworkTranslation> = {
   tenderness: { title: 'Ternura', size: '60 × 50 cm', medium: 'Acrílico, técnica mixta' },
   'red-flowers': { title: 'Energía de las flores rojas' },
   doubt: { title: 'Duda', size: '50 × 40 cm', medium: 'Acrílico, técnica mixta' },
+  'something-created': { title: 'Algo se ha creado', size: '45 × 55 cm', medium: 'Acrílico, técnica mixta' },
   pressure: { title: 'Presión', size: '70 × 50 cm', medium: 'Acrílico, técnica mixta' },
   revival: { title: 'Renacer', size: 'Dos lienzos, 60 × 30 cm cada uno', medium: 'Acrílico, pasta texturizada, técnica mixta' },
   'night-lanterns': { title: 'Farolillos nocturnos', size: '50 × 40 cm', medium: 'Acrílico, técnica mixta' },
@@ -134,6 +136,25 @@ const descriptionsFr: Record<string, string[]> = {
     'Il y avait un jeu : « Chaud — froid ». C’est la métaphore de l’approche progressive d’un but par le retour d’information. Dans la vie, les gens cherchent souvent quelque chose. Chaud — tout près, tiède — proche, mais pas tout à fait, froid — loin, vous n’allez pas dans la bonne direction, et très froid — pas du tout dans la bonne direction.',
     'Cette œuvre parle d’un raté : j’avançais vite, et pas seul, mais il n’y avait pas d’indice à côté, nous avons tourné inutilement. Froid. Cela arrive. Et si vous êtes le chef, vous répondez pour tous. Mais la vie est belle et il y a toujours la possibilité de tout réparer, de se relever, de s’épousseter, d’évaluer la situation et de continuer dans la bonne direction.',
   ],
+  'tenderness': [
+    'Le tableau incarne un sentiment chaleureux et doux d’attachement et de sollicitude.',
+    'Ici, il y a un toucher léger, le désir de s’élever, de protéger, de consoler et de défendre.',
+    'Dans cette œuvre, il n’y a pas d’amour exigeant ni passionné. Ici, les tons pastel, les lignes souples, les formes floues. Mais en même temps, c’est une forme cachée de force : ce n’est pas une faiblesse, c’est une stabilité intérieure.',
+  ],
+  'wedding-thoughts': [
+    'Cette œuvre m’a renvoyé à un ancien rite nuptial slave : le bain de la mariée.',
+    'Il ne s’agit pas du tout d’hygiène. Ici, il y a une mort et une renaissance symboliques : par l’ablution rituelle, elle « meurt » dans son ancien statut et renaît dans un nouveau. Lui aussi dit adieu au passé et assume de nouveaux engagements.',
+  ],
+  'something-created': [
+    'Eh bien, le voilà : c’est venu, c’est apparu, mais ce n’est pas encore formé.',
+    'Le processus est en cours sur ce tableau même. Il semble inattendu et peu clair. Objectif. J’aimerais définir plus précisément ce trouble. Mais les « chats » qui grattent l’âme sont différents pour chacun.',
+    'Cela arrive : des pressentiments surgissent — quelque chose s’est créé à l’intérieur !',
+  ],
+  'doubt': [
+    'Tout est beau autour, tout est merveilleux. Et dans l’âme, quelque part au fond, il y a un conflit intérieur : la raison et les sentiments ne parviennent pas à une harmonie commune.',
+    'Ce tableau parle du doute, de l’état d’incertitude, d’hésitation. Mais tout conflit est aussi une méthode de connaissance et, par conséquent, un moteur de croissance.',
+    'Alors — en avant vers de nouveaux accomplissements !',
+  ],
 };
 
 const descriptionsEs: Record<string, string[]> = {
@@ -212,6 +233,25 @@ const descriptionsEs: Record<string, string[]> = {
   'cold': [
     'Había un juego: «Caliente o frío». Es la metáfora del acercamiento gradual a la meta mediante la retroalimentación. En la vida, las personas suelen buscar algo. Caliente: muy cerca; tibio: cerca, pero no del todo; frío: lejos, vas en la dirección equivocada; y muy frío: del todo equivocada.',
     'Esta obra habla de un fallo: avanzaba rápido, y no solo, pero cerca no había ninguna pista, nos desviamos en vano. Frío. Pasa. Y si eres el que manda, respondes por todos. Pero la vida es hermosa y siempre hay posibilidad de arreglarlo todo, levantarse, sacudirse, valorar la situación y seguir en la dirección correcta.',
+  ],
+  'tenderness': [
+    'El cuadro encarna un sentimiento cálido y suave de apego y cuidado.',
+    'Aquí hay un contacto ligero, el deseo de estirarse hacia arriba, de proteger, consolar y defender.',
+    'En esta obra no hay un amor exigente ni apasionado. Aquí hay tonos pastel, líneas suaves, formas difusas. Pero al mismo tiempo es una forma oculta de fuerza: no es debilidad, es una estabilidad interior.',
+  ],
+  'wedding-thoughts': [
+    'Esta obra me remitió a un antiguo rito nupcial eslavo: el baño de la novia.',
+    'Aquí no se trata en absoluto de higiene. Hay una muerte y un renacimiento simbólicos: mediante la ablución ritual ella «muere» en su antiguo estatus y renace en uno nuevo. Él también se despide del pasado y asume nuevas obligaciones.',
+  ],
+  'something-created': [
+    'Pues aquí está: ha surgido, ha aparecido, pero todavía no ha tomado forma.',
+    'El proceso está ocurriendo justo en este cuadro. Parece inesperado e impreciso. Objetivo. Me gustaría definir con más precisión ese desconcierto. Pero los «gatos» que arañan el alma son distintos en cada uno.',
+    'Así pasa: surgen presentimientos — ¡algo se ha creado dentro!',
+  ],
+  'doubt': [
+    'Todo es bello alrededor, todo es maravilloso. Y en el alma, en algún lugar de lo profundo, hay un conflicto interno: la razón y los sentimientos no llegan a una armonía común.',
+    'Este cuadro habla de la duda, del estado de incertidumbre, de vacilación. Pero cualquier conflicto es también un método de conocimiento y, por tanto, un motor de crecimiento.',
+    'Así que ¡adelante, hacia nuevas metas!',
   ],
 };
 const translations = { fr, es };
