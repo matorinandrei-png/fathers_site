@@ -30,6 +30,9 @@ const artistStatementRu = [
     title: 'То, что происходит сейчас',
     paragraphs: [
       'В моих работах полностью отсутствует потребность что-то доказывать. Вчера уже прошло, его нет. Завтра еще не наступило, и его тоже нет. Важно, что происходит сейчас.',
+      'Я не могу начинать свои работы с холодной головой. Ничего не получится: всю энергетику прошьёт равнодушие. Любые формы и краски получатся истощёнными, замысел тускнеет и гаснет. Разрыв между ним и тем, что вышло на холсте, становится необратимым. Всё! Не будет гармонии, можно всё закрашивать под другой фон.',
+      'У меня такое, так называемое, творчество присутствует частенько. Я почти никогда не доволен своей работой. Хотя это не побочный эффект. Это мой двигатель, это то, что заставляет браться за кисти снова и снова. Главное здесь — не перегореть, не сломаться и внушать себе, что процесс для меня важнее, а в следующей работе будет гораздо круче.',
+      'Только недавно я научился считать работу завершённой — пусть не в полной мере и не идеально по отношению к идее. Я свыкся, что результат всегда хуже замысла. Иначе работы не отпустят. Стало веселее жить.',
       'Работы, которые я написал, я не смогу повторить. Копию можно сделать, но повторить невозможно: таких предпосылок больше не будет никогда. Будут другие, и это прекрасно.',
     ],
   },
@@ -63,6 +66,9 @@ const artistStatementEn = [
     title: 'What is happening now',
     paragraphs: [
       'There is no need to prove anything in my works. Yesterday has already passed, it is gone. Tomorrow has not come yet, and it is not here either. What matters is what is happening now.',
+      'I cannot begin my works with a cold head. Nothing will come of it: indifference will pierce through all the energy. Any forms and colours will come out exhausted, the idea dims and goes out. The gap between it and what has appeared on the canvas becomes irreversible. That is it! There will be no harmony, everything can be painted over with another background.',
+      'I have this so-called creativity fairly often. I am almost never satisfied with my work. Yet it is not a side effect. It is my engine, it is what makes me take up the brushes again and again. The main thing here is not to burn out, not to break, and to keep telling myself that the process matters more to me, and that the next work will be much cooler.',
+      'Only recently have I learned to consider a work finished — even if not fully and not perfectly in relation to the idea. I have come to accept that the result is always worse than the intention. Otherwise the works will not let you go. Life has become more cheerful.',
       'I will not be able to repeat the works I have painted. A copy can be made, but a repetition is impossible: such conditions will never exist again. There will be others, and that is wonderful.',
     ],
   },

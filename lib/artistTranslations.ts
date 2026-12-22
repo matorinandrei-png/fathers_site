@@ -26,6 +26,9 @@ export const artistStatementFr = [
     title: 'Ce qui se passe maintenant',
     paragraphs: [
       'Dans mes œuvres, il n’y a aucune nécessité de prouver quoi que ce soit. Hier est déjà passé, il n’existe plus. Demain n’est pas encore arrivé, et il n’existe pas non plus. Ce qui importe, c’est ce qui se passe maintenant.',
+      'Je ne peux pas commencer mes œuvres avec la tête froide. Rien n’en sortira : l’indifférence transpercera toute l’énergie. Toutes les formes et toutes les couleurs en sortiront épuisées, l’idée s’efface et s’éteint. L’écart entre elle et ce qui est apparu sur la toile devient irréversible. Voilà ! Il n’y aura pas d’harmonie : on peut tout recouvrir d’un autre fond.',
+      'Chez moi, cette création, si l’on peut dire, est assez fréquente. Je ne suis presque jamais satisfait de mon travail. Ce n’est pourtant pas un effet secondaire. C’est mon moteur, c’est ce qui me pousse à reprendre les pinceaux encore et encore. L’essentiel ici est de ne pas se brûler, de ne pas se casser et de se répéter que le processus compte davantage pour moi, et que la prochaine œuvre sera bien plus forte.',
+      'Ce n’est que récemment que j’ai appris à considérer une œuvre comme terminée — même si ce n’est pas pleinement et pas parfaitement par rapport à l’idée. Je me suis fait à l’idée que le résultat est toujours pire que l’intention. Sinon, les œuvres ne vous lâchent pas. La vie est devenue plus joyeuse.',
       'Je ne pourrai pas répéter les œuvres que j’ai peintes. Une copie est possible, mais la répétition est impossible : de telles conditions ne se reproduiront jamais. Il y en aura d’autres, et c’est magnifique.',
     ],
   },
@@ -78,6 +81,9 @@ export const artistStatementEs = [
     title: 'Lo que ocurre ahora',
     paragraphs: [
       'En mis obras no hay ninguna necesidad de demostrar nada. Ayer ya pasó, ya no existe. Mañana aún no ha llegado, y tampoco existe. Lo importante es lo que ocurre ahora.',
+      'No puedo empezar mis obras con la cabeza fría. No saldrá nada: la indiferencia atravesará toda la energía. Cualquier forma y cualquier color saldrán agotados, la idea se apaga y se extingue. La distancia entre ella y lo que apareció en el lienzo se vuelve irreversible. ¡Ya está! No habrá armonía: se puede cubrir todo con otro fondo.',
+      'En mí, esta llamada creatividad está presente con bastante frecuencia. Casi nunca estoy contento con mi trabajo. Aunque no es un efecto secundario. Es mi motor, es lo que me empuja a tomar los pinceles una y otra vez. Lo principal aquí es no quemarse, no romperse y repetirse que para mí el proceso es más importante, y que en la siguiente obra será mucho mejor.',
+      'Solo hace poco aprendí a dar una obra por terminada — aunque no del todo y no perfectamente en relación con la idea. Me he acostumbrado a que el resultado siempre es peor que la intención. Si no, las obras no te sueltan. La vida se ha vuelto más alegre.',
       'No podré repetir las obras que he pintado. Se puede hacer una copia, pero repetirlas es imposible: esas condiciones no volverán a darse nunca. Habrá otras, y eso es maravilloso.',
     ],
   },
